@@ -52,8 +52,8 @@ let cat = "todos";
 const cart = {};
 
 function renderMenu() {
-  dishesEl.innerHTML = MENU.filter(i => cat === "todos" || i.cat === cat).map(i => `
-    <article class="dish">
+  dishesEl.innerHTML = MENU.filter(i => cat === "todos" || i.cat === cat).map((i, n) => `
+    <article class="dish" style="--i:${n}">
       <div class="ph"><img src="${imgOf(i)}" alt="${i.nome}" loading="lazy">${i.tag ? `<span class="tag">${i.tag}</span>` : ""}</div>
       <div class="bd"><h3>${i.nome}</h3><p>${i.desc}</p>
         <div class="row"><small>${avail(i)}</small><span data-ctrl="${i.id}"></span></div>
@@ -77,10 +77,36 @@ $("#tabs").addEventListener("click", e => {
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-d]"); if (!b) return;
-  change(b.dataset.id, +b.dataset.d);
+  const id = b.dataset.id, d = +b.dataset.d;
+  if (d > 0) { flyToCart(b); navigator.vibrate && navigator.vibrate(10); }
+  change(id, d);
+  $$(`[data-ctrl="${id}"] .qty`).forEach(x => x.classList.add("pop"));
 });
 
 /* Carrinho */
+/* Animação: miniatura do prato voa até o carrinho */
+function flyToCart(b) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || b.closest("#drawer")) return;
+  const card = b.closest(".dish, li"), img = card && card.querySelector("img");
+  if (!img || !img.src) return;
+  const a = img.getBoundingClientRect(), t = $("#openCart").getBoundingClientRect();
+  const sx = a.left + a.width / 2, sy = a.top + a.height / 2, tx = t.left + t.width / 2, ty = t.top + t.height / 2;
+  const size = Math.min(84, Math.max(56, a.width * .6)), h = size / 2;
+  const mx = (sx + tx) / 2, my = Math.min(sy, ty) - 90;
+  const el = document.createElement("div");
+  el.className = "fly";
+  el.style.cssText = `width:${size}px;height:${size}px;background-image:url("${img.src}")`;
+  document.body.appendChild(el);
+  el.animate([
+    { transform: `translate(${sx - h}px,${sy - h}px) scale(1)`, opacity: 1 },
+    { transform: `translate(${mx - h}px,${my - h}px) scale(.8)`, opacity: 1, offset: .5 },
+    { transform: `translate(${tx - h}px,${ty - h}px) scale(.18)`, opacity: .5 }
+  ], { duration: 760, easing: "cubic-bezier(.45,.05,.3,1)" }).onfinish = () => {
+    el.remove();
+    const c = $("#openCart"); c.classList.remove("hit"); void c.offsetWidth; c.classList.add("hit");
+  };
+}
+
 function change(id, d) {
   cart[id] = Math.max(0, (cart[id] || 0) + d);
   if (!cart[id]) delete cart[id];
@@ -90,7 +116,7 @@ function update(bump) {
   const total = Object.values(cart).reduce((a, b) => a + b, 0);
   $("#cartCount").textContent = total; $("#barCount").textContent = total;
   $("#cartbar").classList.toggle("show", total > 0);
-  if (bump) { const bd = $("#cartCount"); bd.classList.remove("bump"); void bd.offsetWidth; bd.classList.add("bump"); }
+  if (bump) { const bd = $("#cartCount"); bd.classList.remove("bump"); void bd.offsetWidth; bd.classList.add("bump"); const bc = $("#barCount"); bc.classList.remove("bump"); void bc.offsetWidth; bc.classList.add("bump"); }
   MENU.forEach(drawCtrl);
   const items = MENU.filter(i => cart[i.id]);
   $("#cartList").innerHTML = items.length ? items.map(i => `
@@ -146,13 +172,18 @@ function renderWeek() {
   $("#dayDetail").innerHTML = `
     <h3>${sel === hoje ? "Hoje" : DIAS[sel]}${sel === hoje ? ` <small>${DIAS[sel]}</small>` : ""}</h3>
     <p class="hrs">${h ? `Atendimento: ${h[0]}h às ${h[1]}h` : "Sem atendimento neste dia"}</p>
-    <ul>${items.map(i => `<li><img src="${imgOf(i)}" alt="" loading="lazy"><div><b>${i.nome}</b><span>${i.desc}</span></div><span data-ctrl="${i.id}"></span></li>`).join("")}</ul>`;
+    <ul>${items.map((i, n) => `<li style="--i:${n}"><img src="${imgOf(i)}" alt="" loading="lazy"><div><b>${i.nome}</b><span>${i.desc}</span></div><span data-ctrl="${i.id}"></span></li>`).join("")}</ul>`;
   MENU.forEach(drawCtrl);
 }
 $("#days").addEventListener("click", e => {
   const b = e.target.closest("[data-day]"); if (!b) return;
-  sel = +b.dataset.day; renderWeek();
+  const c = $("#days"), x = c.scrollLeft; sel = +b.dataset.day; renderWeek(); c.scrollLeft = x; centerDay(true);
 });
+function centerDay(smooth) {
+  const c = $("#days"), s = $(".day.sel", c);
+  if (!s || c.scrollWidth <= c.clientWidth) return;
+  c.scrollTo({ left: s.offsetLeft - (c.clientWidth - s.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+}
 function renderStatus() {
   const n = new Date(), h = HOURS[n.getDay()], t = n.getHours() + n.getMinutes() / 60;
   const open = !!h && t >= h[0] && t < h[1];
@@ -167,7 +198,7 @@ const lim = { pessoas: [1, 12], dias: [1, 7], ref: [1, 2] };
 function renderCalc() {
   Object.keys(calc).forEach(k => { $("#v-" + k).textContent = calc[k]; });
   const total = calc.pessoas * calc.dias * calc.ref;
-  $("#calcTotal").textContent = total;
+  const tEl = $("#calcTotal"); tEl.textContent = total; tEl.classList.remove("tick"); void tEl.offsetWidth; tEl.classList.add("tick");
   $("#calcSend").href = waLink(`Olá! Quero montar o freezer da semana: ${calc.pessoas} pessoa(s), ${calc.dias} dia(s), ${calc.ref} refeição(ões) por dia = ${total} marmitas. Podem me sugerir um kit?`);
 }
 document.addEventListener("click", e => {
@@ -183,5 +214,5 @@ $$("input[name=modo]").forEach(r => r.addEventListener("change", () => {
 }));
 ["#cNome", "#cEnd"].forEach(s => $(s).addEventListener("input", () => update()));
 
-renderMenu(); renderWeek(); renderCalc(); renderStatus(); update();
+renderMenu(); renderWeek(); renderCalc(); renderStatus(); update(); centerDay();
 setInterval(renderStatus, 60000);

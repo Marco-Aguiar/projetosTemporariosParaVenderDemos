@@ -236,3 +236,119 @@ footer a{color:var(--gold)}
   .week-grid,.calc-grid{grid-template-columns:1fr}
   .status{display:none}
 }
+
+/* ===== Animações de interação ===== */
+body.open{overflow:hidden}
+.fly{position:fixed;left:0;top:0;z-index:70;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--gold-l);box-shadow:0 12px 30px rgba(0,0,0,.55);pointer-events:none;will-change:transform}
+.cart-btn.hit{animation:hit .55s}
+@keyframes hit{0%{transform:scale(1)}35%{transform:scale(1.25);box-shadow:0 0 0 8px rgba(214,168,79,.35)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(214,168,79,0)}}
+.qty.pop{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:.4}to{transform:none;opacity:1}}
+.tick{animation:bump .35s}
+.cartbar b,.result strong{display:inline-block}
+.btn:active,.add:active,.tabs button:active{transform:scale(.96)}
+.qty button{transition:transform .15s,background .2s}
+.qty button:active{transform:scale(.82)}
+@media (prefers-reduced-motion:no-preference){
+  .dish,.detail li{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*60ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px)}}
+  .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.8s ease-out infinite;pointer-events:none}
+  @keyframes ring{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.55);opacity:0}}
+}
+
+/* ===== Celular: layout otimizado (desktop não é afetado) ===== */
+@media (max-width:700px){
+  .wrap{padding:0 18px}
+  section{padding:54px 0}
+  h2{font-size:clamp(1.9rem,8vw,2.3rem)}
+  .sub{font-size:1rem;margin-bottom:22px}
+  .nav-in{height:60px;gap:12px}
+  .brand{font-size:1.1rem}
+
+  /* Topo */
+  .hero{padding:22px 0 46px}
+  .hero-grid{gap:20px}
+  .hero-art{aspect-ratio:auto;max-width:340px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:0}
+  .plate{position:relative;inset:auto;flex:0 0 100%;aspect-ratio:1;max-width:250px;margin:0 auto 6px;border-width:5px}
+  .plate.sm{display:none}
+  .chip{position:static;font-size:.8rem;padding:7px 13px;box-shadow:none;background:var(--coal)}
+  .hero-copy{text-align:center}
+  .pill{margin-bottom:16px;font-size:.82rem}
+  h1{font-size:clamp(2.2rem,10vw,2.7rem);margin-bottom:14px}
+  .lead{font-size:1rem;margin:0 auto 22px}
+  .cta{flex-direction:column;margin-bottom:26px}
+  .cta .btn{width:100%}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left}
+  .proof li{padding-left:10px}
+  .proof strong{font-size:.92rem;line-height:1.15}
+  .proof span{font-size:.72rem;line-height:1.25}
+  .track span{font-size:1rem;padding:11px 20px}
+
+  /* Benefícios */
+  .bento{gap:12px;margin-top:26px;grid-auto-rows:auto}
+  .bx{padding:22px}
+  .bx.big{min-height:300px;padding:0}
+  .bx.big h3{font-size:1.5rem}
+  .bx:not(.big){display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+  .bx:not(.big) .ico{grid-row:span 2;margin:0;font-size:1.7rem}
+  .bx h3{font-size:1.25rem}
+
+  /* Cardápio da semana: dias viram carrossel horizontal */
+  .panel{border-radius:22px;padding:20px 18px}
+  .week-grid{gap:14px;margin-top:24px}
+  .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:none;flex-direction:column;align-items:flex-start;gap:2px;min-width:112px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;scroll-snap-align:center;font-size:.98rem}
+  .day:last-child{border-bottom:1px solid var(--line)}
+  .day.is-today{border-color:rgba(214,168,79,.6)}
+  .day.sel:not(.is-today){box-shadow:none;border-color:var(--gold-l)}
+  .day b{font-size:.8rem}
+  .day em{margin-left:6px;font-size:.64rem;padding:2px 8px}
+  .detail h3{font-size:1.8rem}
+  .detail li{gap:12px;padding:12px 0}
+  .detail li img{width:58px;height:58px}
+  .detail li b{font-size:1.05rem}
+  .detail li div span{font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* Cardápio: lista compacta com foto à esquerda */
+  .menu-head{display:block;margin-bottom:22px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .dishes{grid-template-columns:1fr;gap:12px}
+  .dish{flex-direction:row;border-radius:20px}
+  .dish:hover{transform:none}
+  .dish .ph{width:112px;aspect-ratio:auto;flex:none;align-self:stretch;min-height:132px}
+  .dish:hover .ph img{transform:none}
+  .dish .bd{padding:14px 14px 14px 16px;gap:4px;min-width:0}
+  .dish h3{font-size:1.1rem}
+  .dish p{font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+  .dish .row{margin-top:auto;padding-top:6px;gap:8px}
+  .dish .row small{font-size:.74rem}
+  .tag{top:8px;left:8px;font-size:.66rem;padding:3px 9px}
+  .add{padding:9px 16px}
+
+  /* Calculadora, passos, chef, FAQ */
+  .calc-grid{gap:22px}
+  .step-row{font-size:1rem}
+  .result strong{font-size:2.2rem}
+  .steps{gap:12px;margin-top:24px}
+  .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px}
+  .steps span{grid-row:span 2;margin:0}
+  .steps h3{font-size:1.25rem;margin-bottom:2px}
+  .chef-grid{gap:34px}
+  .chef-img img{aspect-ratio:1/1}
+  .seal{width:92px;height:92px;font-size:.85rem;right:10px;bottom:-14px}
+  blockquote{font-size:1.3rem}
+  .chef .btn,.final .btn{width:100%}
+  summary{font-size:1.15rem}
+
+  /* Pedido vira bottom sheet; barra e WhatsApp não colidem */
+  .drawer{top:auto;left:0;right:0;width:100%;max-height:86vh;max-height:86dvh;border-left:0;border-top:1px solid var(--line);border-radius:26px 26px 0 0;transform:translateY(100%)}
+  .drawer::before{content:"";display:block;flex:none;width:44px;height:4px;border-radius:9px;background:rgba(255,255,255,.22);margin:10px auto 0}
+  .d-head{padding-top:12px}
+  .cartbar{left:16px;right:88px;transform:translateY(180%);text-align:center;padding:15px 12px}
+  .cartbar.show{transform:none}
+  .fab{width:56px;height:56px;right:16px}
+  .qty button{width:36px;height:36px}
+}
