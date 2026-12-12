@@ -34,38 +34,21 @@
 
   <header class="header" id="topo">
     <a class="logo" href="#topo" aria-label="Voltar ao topo">
-      <span class="logo-mark" id="logoMark" aria-hidden="true">✦</span>
+      <span class="logo-mark" id="logoMark" aria-hidden="true"></span>
       <span class="logo-text"><strong id="brandName">Dra. Exemplo</strong><small id="brandSubtitle">Medicina estética</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" aria-haspopup="true"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
     <nav class="nav" id="nav" aria-label="Menu principal">
-      <!-- Menu reduzido: só seções principais visíveis no desktop.
-           Hoje, Quiz, Orçamento e Pagamento ficam no dropdown "Explorar"
-           (funções da demo continuam a 1 clique, sem esconder em hambúrguer).
-           No modo loja/restaurante, "Catálogo" substitui "Serviços"
-           (professional-ui/cart-ui alternam via script.js), então o
-           header não superlota. No mobile, painel agrupado em grade. -->
       <div class="nav-head">
         <span><strong>Menu</strong><small>Escolha uma seção</small></span>
         <button class="nav-close" id="navClose" type="button" aria-label="Fechar menu">✕</button>
       </div>
-      <span class="nav-group-label" aria-hidden="true">Principal</span>
-      <a href="#catalogo" class="cart-ui" hidden><span class="nav-icon" aria-hidden="true">🛒</span><span>Catálogo</span></a>
-      <a href="#servicos" class="professional-ui"><span class="nav-icon" aria-hidden="true">✦</span><span>Serviços</span></a>
-      <a href="#equipe"><span class="nav-icon" aria-hidden="true">👥</span><span>Equipe</span></a>
-      <a href="#casos"><span class="nav-icon" aria-hidden="true">▣</span><span>Cases</span></a>
-      <a href="#galeria"><span class="nav-icon" aria-hidden="true">🖼️</span><span>Galeria</span></a>
-      <a href="#faq"><span class="nav-icon" aria-hidden="true">?</span><span>Dúvidas</span></a>
-      <div class="nav-dropdown" id="exploreDropdown">
-        <button class="nav-dropdown-btn" id="exploreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="exploreMenu">Explorar <span class="nav-dropdown-chevron" aria-hidden="true"></span></button>
-        <div class="nav-dropdown-menu" id="exploreMenu" role="menu" aria-label="Mais funções da página">
-          <span class="nav-group-label" aria-hidden="true">Explorar funções</span>
-          <a href="#semana" role="menuitem"><span class="nav-icon" aria-hidden="true">◷</span><span>Hoje</span></a>
-          <a href="#quiz" role="menuitem"><span class="nav-icon" aria-hidden="true">◎</span><span>Quiz</span></a>
-          <a href="#orcamento" role="menuitem"><span class="nav-icon" aria-hidden="true">🧮</span><span>Orçamento</span></a>
-          <a href="#pagamento" role="menuitem"><span class="nav-icon" aria-hidden="true">💳</span><span>Pagamento</span></a>
-        </div>
-      </div>
+      <a href="#catalogo" class="cart-ui" hidden><span>Catálogo</span></a>
+      <a href="#servicos" class="professional-ui"><span>Serviços</span></a>
+      <a href="#equipe"><span>Equipe</span></a>
+      <a href="#planos"><span>Planos</span></a>
+      <a href="#faq"><span>Dúvidas</span></a>
+      <a href="#contato"><span>Contato</span></a>
       <div class="nav-cta">
         <a class="btn btn-whatsapp whatsapp-link" id="navCta" href="#" target="_blank" rel="noopener">Agendar no WhatsApp</a>
         <small>Resposta em horário comercial</small>
@@ -77,13 +60,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9a2 2 0 0 1-2-1.5L5 3H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro e escuro">◐</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary btn-small whatsapp-link" href="#" target="_blank" rel="noopener">Agendar agora</a>
     </div>
   </header>
   <div class="nav-scrim" id="navScrim" hidden></div>
 
   <main>
+
     <section class="hero section">
       <div class="hero-copy reveal">
         <span class="badge" id="heroBadge" role="status"><span class="status-dot" aria-hidden="true"></span><span id="heroBadgeText">Verificando horário…</span></span>
@@ -91,15 +75,8 @@
         <p id="heroText">Atendimento humanizado, avaliação individual e um plano claro desde o primeiro contato.</p>
         <div class="hero-actions">
           <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-          <a class="btn btn-ghost" href="#agendamento" id="heroSecondary">Montar meu agendamento</a>
+          <a class="btn btn-ghost" href="#agendamento" id="heroSecondary">Agendar horário</a>
         </div>
-        <div class="stats" aria-label="Números ilustrativos de demonstração">
-          <div><strong><span class="counter" data-target="12">0</span>+</strong><span>anos de experiência*</span></div>
-          <div><strong><span class="counter" data-target="4800">0</span>+</strong><span>clientes atendidos*</span></div>
-          <div><strong><span class="counter" data-target="98">0</span>%</strong><span>de satisfação*</span></div>
-        </div>
-        <p class="illustrative-note">* Números ilustrativos desta demonstração. No site do cliente, entram apenas dados reais.</p>
-        <div class="note-pop"><b>Modo apresentação:</b> SEO local demonstrável. Título, descrição, Open Graph/Twitter e JSON-LD LocalBusiness são atualizados por nicho: é isso que controla a prévia ao compartilhar no WhatsApp e ajuda o Google a entender nome, endereço e horários. Sem avaliações inventadas no schema.</div>
       </div>
       <div class="hero-visual reveal">
         <div class="hero-card">
@@ -109,28 +86,21 @@
       </div>
     </section>
 
-    <section class="section demo-intro" id="sobre-demo" aria-labelledby="demoIntroTitle">
-      <div class="note-pop"><b>Modo apresentação:</b> esta faixa deixa claro para o prospect que a demo mostra possibilidades, mas o site dele será único e montado a critério dele.</div>
-      <div class="demo-intro-card reveal">
-        <span class="eyebrow">Demonstração interativa</span>
-        <h2 id="demoIntroTitle">Isto é uma demo. O seu site será único.</h2>
-        <p>Use o botão <strong>Personalizar o site</strong> para trocar nicho, cores e tema e ver o que conseguimos fazer. No site real, quem decide é você: cores, identidade, ordem de exibição, ordem dos conteúdos, seções e funções ficam exatamente a seu critério. Nada aqui é modelo fechado: esta página serve só para mostrar as possibilidades. O botão de personalizar é ferramenta desta demonstração e <strong>não aparece no site final do cliente</strong>.</p>
-        <ul class="demo-intro-list">
-          <li>Cores e identidade da sua marca</li>
-          <li>Ordem das seções e dos conteúdos</li>
-          <li>Textos, fotos e serviços reais</li>
-          <li>Só as funções que fizerem sentido para você</li>
-        </ul>
+    <section class="section split" id="sobre">
+      <div class="about-image reveal">
+        <img id="aboutImage" src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80" alt="Ambiente ilustrativo do negócio" loading="lazy" />
+        <div class="experience-badge"><strong id="experienceYears">12 anos</strong><span id="experienceLabel">de trajetória*</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Sobre</span>
+        <h2 id="aboutTitle">Experiência, escuta e um plano feito para o seu momento.</h2>
+        <p id="aboutText">Aqui entra a história do profissional, formação, especialidades e o jeito de atender.</p>
+        <ul class="check-list" id="checkList"></ul>
+        <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Falar com a equipe</a>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-
-    <section class="trust section-sm reveal" id="trustBar" aria-label="Diferenciais"></section>
-
-    <!-- Catálogo + carrinho: SOMENTE restaurante/loja. Oculto em apresentação profissional. -->
     <section class="section cart-ui" id="catalogo" hidden>
-      <div class="note-pop"><b>Modo apresentação:</b> catálogo com filtros, carrinho e pedido pronto no WhatsApp. <b>Ideal para:</b> restaurantes e lojas de itens. Não aparece em landing page profissional.</div>
       <div class="section-head reveal">
         <span class="eyebrow">Catálogo</span>
         <h2 id="catalogTitle">Nosso catálogo</h2>
@@ -141,32 +111,15 @@
     </section>
 
     <section class="section professional-ui" id="servicos">
-      <div class="note-pop"><b>Modo apresentação:</b> serviços clicáveis que já preenchem o agendamento. <b>Ideal para:</b> médicos, advogados, dentistas, clínicas e studios.</div>
       <div class="section-head reveal">
         <span class="eyebrow">Serviços</span>
         <h2 id="servicesTitle">Como posso ajudar você</h2>
-        <p>Toque em um serviço para montar sua mensagem de agendamento automaticamente.</p>
+        <p>Toque em um serviço para ver detalhes e agendar.</p>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
     </section>
 
-    <section class="section split" id="sobre">
-      <div class="about-image reveal">
-        <img id="aboutImage" src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80" alt="Ambiente ilustrativo do negócio" loading="lazy" />
-        <div class="experience-badge"><strong id="experienceYears">12 anos</strong><span id="experienceLabel">de trajetória*</span></div>
-      </div>
-      <div class="reveal">
-        <div class="note-pop"><b>Modo apresentação:</b> história e diferenciais que geram confiança antes do primeiro contato.</div>
-        <span class="eyebrow">Sobre</span>
-        <h2 id="aboutTitle">Experiência, escuta e um plano feito para o seu momento.</h2>
-        <p id="aboutText">Aqui entra a história do profissional, formação, especialidades e o jeito de atender.</p>
-        <ul class="check-list" id="checkList"></ul>
-        <a class="btn btn-primary whatsapp-link" href="#" target="_blank" rel="noopener">Falar com a equipe</a>
-      </div>
-    </section>
-
     <section class="section" id="equipe">
-      <div class="note-pop"><b>Modo apresentação:</b> equipe com filtro por especialidade e perfil clicável. "Agendar comigo" já preenche o fluxo de agendamento e a mensagem do WhatsApp com o profissional escolhido.</div>
       <div class="section-head reveal">
         <span class="eyebrow">Equipe</span>
         <h2 id="teamTitle">Conheça quem vai atender você</h2>
@@ -176,17 +129,7 @@
       <div class="team-grid" id="teamGrid"></div>
     </section>
 
-    <section class="section" id="como-funciona">
-      <div class="note-pop"><b>Modo apresentação:</b> "Como funciona" em passos simples reduz dúvida e objeção antes do primeiro contato. Os passos mudam conforme o nicho.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Como funciona</span>
-        <h2 id="howTitle">Simples, do primeiro clique ao atendimento</h2>
-      </div>
-      <ol class="steps-grid" id="howSteps"></ol>
-    </section>
-
     <section class="section" id="semana">
-      <div class="note-pop"><b>Modo apresentação:</b> painel inteligente do dia. Reconhece hoje, mostra se está aberto agora e destaca serviços ou itens do dia.</div>
       <div class="section-head reveal">
         <span class="eyebrow">Painel do dia</span>
         <h2>Destaques da semana</h2>
@@ -198,232 +141,18 @@
       </div>
     </section>
 
-    <section class="section" id="quiz">
-      <div class="note-pop"><b>Modo apresentação:</b> quiz de recomendação em 2 perguntas para cliente indeciso. Recomenda serviços ou itens e permite selecionar/adicionar.</div>
+    <section class="section" id="planos">
       <div class="section-head reveal">
-        <span class="eyebrow">Quiz rápido</span>
-        <h2 id="quizTitle">Não sabe por onde começar?</h2>
-        <p>Responda 2 perguntas e a página recomenda as melhores opções para você.</p>
-      </div>
-      <div class="quiz-card reveal" id="quizBox"></div>
-    </section>
-
-    <section class="section builder professional-ui" id="agendamento">
-      <div class="note-pop"><b>Modo apresentação:</b> montador de agendamento que gera a mensagem pronta para o WhatsApp, sem fricção.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Interação inteligente</span>
-        <h2>Monte seu atendimento em 10 segundos</h2>
-        <p>Escolha as opções e a página gera a mensagem pronta para o WhatsApp.</p>
-      </div>
-      <div class="builder-card reveal">
-        <div class="builder-step"><h3>1. O que você procura?</h3><div class="chip-group" id="serviceChips"></div></div>
-        <div class="builder-step"><h3>2. Qual a urgência?</h3>
-          <div class="chip-group" data-group="urgency">
-            <button class="chip" data-value="sem pressa" aria-pressed="false">Sem pressa</button>
-            <button class="chip active" data-value="esta semana" aria-pressed="true">Esta semana</button>
-            <button class="chip" data-value="o quanto antes" aria-pressed="false">O quanto antes</button>
-          </div>
-        </div>
-        <div class="builder-step"><h3>3. Melhor período</h3>
-          <div class="chip-group" data-group="period">
-            <button class="chip" data-value="manhã" aria-pressed="false">Manhã</button>
-            <button class="chip active" data-value="tarde" aria-pressed="true">Tarde</button>
-            <button class="chip" data-value="noite" aria-pressed="false">Noite</button>
-          </div>
-        </div>
-        <div class="message-preview">
-          <span>Mensagem que será enviada</span>
-          <p id="messagePreview"></p>
-          <a class="btn btn-whatsapp" id="builderWhatsapp" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="orcamento">
-      <div class="note-pop"><b>Modo apresentação:</b> simulador de orçamento em tempo real. O cliente monta, vê o valor e envia pronto para o WhatsApp.</div>
-      <div class="split">
-        <div class="reveal">
-          <span class="eyebrow">Simulador</span>
-          <h2 id="quoteTitle">Monte e veja o valor na hora</h2>
-          <p id="quoteText">Escolha quantidade, nível e extras. Valores ilustrativos para demonstração.</p>
-        </div>
-        <div class="quote-card reveal" id="quoteCard">
-          <div class="quote-row"><span id="quoteQtyLabel">Quantidade de sessões</span>
-            <div class="qty-control"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><b id="quoteQty">4</b><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></div>
-          </div>
-          <div class="quote-row col"><span>Nível</span><div class="seg" id="quoteLevels"></div></div>
-          <div class="quote-row col"><span>Extras</span><div id="quoteExtras" class="extras-list"></div></div>
-          <div class="quote-total"><small>Total estimado*</small><strong id="quoteTotal">R$ 0</strong></div>
-          <a class="btn btn-whatsapp btn-full" id="quoteSend" href="#" target="_blank" rel="noopener">Enviar orçamento no WhatsApp</a>
-          <p class="illustrative-note">* Estimativa ilustrativa. Valor final confirmado no atendimento.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="antes-depois">
-      <div class="note-pop"><b>Modo apresentação:</b> antes e depois arrastável para mostrar, na proposta comercial, a diferença entre só link na bio e site completo. Seção de demonstração.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Demonstração</span>
-        <h2>Do link na bio ao site completo</h2>
-        <p>Arraste para comparar. Seção ilustrativa para apresentação da proposta.</p>
-      </div>
-      <div class="before-after reveal" id="beforeAfter" style="--pos:50%">
-        <div class="ba-after" aria-hidden="true">
-          <div class="mock-site">
-            <div class="mock-topbar">
-              <span class="mock-logo"><i id="mockLogoMark">✦</i><span><strong id="mockBrand">Dra. Exemplo</strong><small id="mockSubtitle">Medicina estética</small></span></span>
-              <span class="mock-menu"><i>Serviços</i><i>Equipe</i><i>Localização</i></span>
-              <span class="mock-top-cta">Agendar</span>
-            </div>
-            <div class="mock-hero-grid">
-              <div class="mock-hero-copy">
-                <span class="mock-badge" id="mockBadge"><i class="status-dot" aria-hidden="true"></i><span id="mockBadgeText">Aberto agora</span></span>
-                <strong class="mock-title" id="mockTitle">Cuidado especializado, com confiança.</strong>
-                <span class="mock-line w80"></span><span class="mock-line w60"></span>
-                <span class="mock-ctas"><i class="mock-wa">Chamar no WhatsApp</i><i class="mock-ghost">Ver serviços</i></span>
-                <span class="mock-proof">Atendimento humanizado · Resposta rápida</span>
-              </div>
-              <div class="mock-photo"><span class="mock-photo-card"><i class="pulse-dot"></i><span><strong>Próximo horário</strong><small>Hoje · veja a agenda</small></span></span></div>
-            </div>
-            <div class="mock-cards" id="mockServices">
-              <span><i>✦</i><strong>Avaliação</strong><small>Plano individual</small></span>
-              <span><i>✦</i><strong>Tratamentos</strong><small>Com acompanhamento</small></span>
-              <span><i>✦</i><strong>Retorno</strong><small>Suporte no WhatsApp</small></span>
-            </div>
-            <div class="mock-footerbar">
-              <span>📍 <span id="mockAddress">Av. Exemplo, 123 · Centro · Sorocaba/SP</span></span>
-              <span>🕘 <span id="mockHours">Hoje: 8h às 18h</span></span>
-            </div>
-            <span class="mock-float-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-            <b>COM SITE</b>
-          </div>
-        </div>
-        <div class="ba-before" aria-hidden="true">
-          <div class="mock-bio"><span class="mock-avatar"></span><p>@seunegocio</p><span class="mock-link">Serviços</span><span class="mock-link">WhatsApp</span><span class="mock-link">Endereço</span><b>SÓ LINK NA BIO</b></div>
-        </div>
-        <input type="range" min="0" max="100" value="50" id="beforeAfterRange" aria-label="Comparar antes e depois" />
-        <span class="ba-handle" aria-hidden="true">↔</span>
-      </div>
-    </section>
-
-    <section class="section" id="galeria">
-      <div class="note-pop"><b>Modo apresentação:</b> galeria com filtro e lightbox. Toque em uma foto para ampliar, com setas, teclado e deslize.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Galeria</span>
-        <h2>Conheça o espaço e o trabalho</h2>
-        <p>Filtre as fotos por categoria e toque para ampliar. Fotos ilustrativas.</p>
-      </div>
-      <div class="filter-group reveal" id="galleryFilters">
-        <button class="chip active" data-filter="todos" aria-pressed="true">Todos</button>
-        <button class="chip" data-filter="ambiente" aria-pressed="false">Ambiente</button>
-        <button class="chip" data-filter="equipe" aria-pressed="false">Equipe</button>
-        <button class="chip" data-filter="detalhes" aria-pressed="false">Detalhes</button>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </section>
-
-    <section class="section testimonials" id="depoimentos">
-      <div class="note-pop"><b>Modo apresentação:</b> prova social. Depoimentos abaixo são ilustrativos e devem ser substituídos por avaliações reais do cliente.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Depoimentos ilustrativos</span>
-        <h2>Quem já passou por aqui, recomenda*</h2>
-        <p>* Depoimentos de demonstração, apenas para mostrar o formato.</p>
-      </div>
-      <div class="testimonial-card reveal">
-        <button class="carousel-btn" id="prevTestimonial" aria-label="Depoimento anterior">‹</button>
-        <blockquote>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <p id="testimonialText"></p>
-          <footer><strong id="testimonialName"></strong><span id="testimonialRole"></span></footer>
-        </blockquote>
-        <button class="carousel-btn" id="nextTestimonial" aria-label="Próximo depoimento">›</button>
-      </div>
-      <div class="dots" id="testimonialDots"></div>
-    </section>
-
-    <section class="section" id="casos">
-      <div class="note-pop"><b>Modo apresentação:</b> cases clicáveis mostram problema, solução e resultado sem promessa garantida. Toque em um card para abrir o detalhe. Cases ilustrativos nesta demo.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Cases ilustrativos</span>
-        <h2 id="casesTitle">Resultados de quem já passou por aqui*</h2>
-        <p>* Cases de demonstração, apenas para mostrar o formato. No site do cliente, entram apenas casos reais e autorizados.</p>
-      </div>
-      <div class="cases-grid" id="casesGrid"></div>
-    </section>
-
-    <section class="section professional-ui" id="planos">
-      <div class="note-pop"><b>Modo apresentação:</b> planos com alternância avulso/pacote. Valores ilustrativos.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Investimento</span>
-        <h2>Opções claras, sem surpresa</h2>
-        <p>Valores ilustrativos para demonstração.</p>
+        <span class="eyebrow" id="plansEyebrow">Investimento</span>
+        <h2 id="plansTitle">Opções claras, sem surpresa</h2>
+        <p id="plansText">Valores ilustrativos para demonstração.</p>
         <label class="toggle-wrap"><span>Avulso</span><button class="toggle" id="billingToggle" aria-label="Alternar avulso e pacote" aria-pressed="false"><span></span></button><span>Pacote <em>economize</em></span></label>
       </div>
       <div class="plans-grid" id="plansGrid"></div>
     </section>
 
-    <section class="section" id="pagamento">
-      <div class="note-pop"><b>Modo apresentação:</b> convênios e pagamento respondem a objeção clássica de preço antes da conversa. Em saúde, a busca de convênio usa lista ilustrativa marcada como exemplo.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Pagamento</span>
-        <h2 id="paymentTitle">Convênios e formas de pagamento</h2>
-        <p id="paymentText">Transparência desde o primeiro contato, sem surpresa no fechamento.</p>
-      </div>
-      <div class="payment-card reveal">
-        <div class="convenio-search" id="convenioSearchWrap">
-          <label for="convenioSearch">Seu convênio é aceito? <span>(lista ilustrativa de exemplo)</span></label>
-          <input type="search" id="convenioSearch" placeholder="Digite o nome do convênio de exemplo..." autocomplete="off" />
-          <p class="convenio-result" id="convenioResult" role="status" aria-live="polite"></p>
-          <div class="chip-group" id="convenioList" aria-label="Convênios ilustrativos de exemplo"></div>
-        </div>
-        <div class="payment-methods" id="paymentMethods"></div>
-        <p class="payment-installment" id="paymentInstallment"></p>
-        <p class="illustrative-note">* Convênios, condições e parcelamento ilustrativos desta demonstração. No site do cliente, entram apenas condições reais.</p>
-      </div>
-    </section>
-
-    <section class="section" id="prepare-se">
-      <div class="note-pop"><b>Modo apresentação:</b> checklist de preparo reduz esquecimento e qualifica o primeiro contato. O cliente marca os itens e envia o resumo pronto para o WhatsApp.</div>
-      <div class="section-head reveal">
-        <span class="eyebrow">Prepare-se</span>
-        <h2 id="checklistTitle">O que trazer no primeiro atendimento</h2>
-        <p id="checklistText">Marque o que você já separou e envie o resumo para a equipe.</p>
-      </div>
-      <div class="checklist-card reveal">
-        <div class="checklist-progress" aria-hidden="true"><span id="checklistProgressBar"></span></div>
-        <p class="checklist-progress-text" id="checklistProgressText" role="status" aria-live="polite"></p>
-        <ul class="checklist-list" id="checklistList"></ul>
-        <div class="checklist-actions">
-          <a class="btn btn-whatsapp" id="checklistWhatsapp" href="#" target="_blank" rel="noopener">Enviar resumo no WhatsApp</a>
-          <button class="btn btn-ghost" id="checklistCopy" type="button">Copiar resumo</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="compartilhar">
-      <div class="note-pop"><b>Modo apresentação:</b> compartilhar nativo do celular e QR Code para balcão, mesa, cartão e bio. O QR aponta para esta página já no nicho selecionado.</div>
-      <div class="share-card reveal">
-        <div>
-          <span class="eyebrow">Compartilhar</span>
-          <h2>Leve esta página para onde o cliente está</h2>
-          <p>Compartilhe o link ou imprima o QR Code para balcão, mesa, recepção e bio do Instagram. Quem escanear cai direto nesta página, já no nicho escolhido na demo.</p>
-          <div class="share-actions">
-            <button class="btn btn-primary" id="shareBtn" type="button">Compartilhar página</button>
-            <button class="btn btn-ghost" id="copyLinkBtn" type="button">Copiar link</button>
-            <button class="btn btn-ghost" id="downloadQrBtn" type="button">Baixar QR Code</button>
-          </div>
-          <p class="share-link" id="shareLinkText"></p>
-        </div>
-        <figure class="qr-figure">
-          <img id="qrImage" alt="QR Code para abrir esta página" width="220" height="220" loading="lazy" />
-          <figcaption>Aponte a câmera para abrir</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="section split faq-section" id="faq">
       <div class="reveal">
-        <div class="note-pop"><b>Modo apresentação:</b> FAQ que responde objeções antes da conversa no WhatsApp.</div>
         <span class="eyebrow">Dúvidas frequentes</span>
         <h2>Perguntas que todo cliente faz antes de agendar</h2>
         <p>Responder antes da conversa reduz objeção e aumenta a chance de chamar no WhatsApp.</p>
@@ -432,10 +161,9 @@
       <div class="faq-list reveal" id="faqList"></div>
     </section>
 
-    <section class="section" id="localizacao">
-      <div class="note-pop"><b>Modo apresentação:</b> Google Maps incorporado na página, com endereço, rotas e copiar endereço. O mapa carrega de forma preguiçosa (lazy) para não pesar a abertura.</div>
+    <section class="section" id="contato">
       <div class="section-head reveal">
-        <span class="eyebrow">Localização</span>
+        <span class="eyebrow">Localização, agendamento e contato</span>
         <h2>Como chegar</h2>
         <p>Endereço de exemplo. No site do cliente, entram endereço, estacionamento e acessibilidade reais.</p>
       </div>
@@ -458,17 +186,16 @@
       </div>
     </section>
 
-    <section class="section contact" id="reserva">
-      <div class="note-pop"><b>Modo apresentação:</b> reserva/agendamento com máscara de telefone, validação por campo, horários conforme o dia e tela de sucesso.</div>
+    <section class="section contact" id="agendamento">
       <div class="contact-card reveal">
         <div>
           <span class="eyebrow" id="bookingEyebrow">Agendamento</span>
           <h2 id="bookingTitle">Prefere deixar seus dados?</h2>
           <p>Preencha e a página monta tudo para enviar no WhatsApp da equipe.</p>
           <ul class="contact-info">
-            <li>📍 <span id="addressText">Av. Exemplo, 123 · Centro</span></li>
-            <li>🕘 <span id="hoursText">Horários conforme o dia</span></li>
-            <li>💬 <span>Resposta em horário comercial</span></li>
+            <li><span id="addressText">Av. Exemplo, 123 · Centro</span></li>
+            <li><span id="hoursText">Horários conforme o dia</span></li>
+            <li><span>Resposta em horário comercial</span></li>
           </ul>
         </div>
         <div>
@@ -505,11 +232,11 @@
   <footer class="footer">
     <strong id="footerBrand">Dra. Exemplo</strong>
     <span id="footerText">Atendimento com ética, sigilo e respeito às normas da profissão.</span>
-    <span>© <span id="year"></span> · Página demonstrativa · Números e depoimentos ilustrativos</span>
+    <span>© <span id="year"></span> · Página demonstrativa · Dados ilustrativos</span>
   </footer>
 
   <!-- Personalizar o site: ferramenta de demonstração, some no site final -->
-  <button class="studio-btn" id="studioBtn" aria-expanded="false" aria-controls="studioPanel" aria-label="Personalizar o site">🎨 Personalizar o site</button>
+  <button class="studio-btn" id="studioBtn" aria-expanded="false" aria-controls="studioPanel" aria-label="Personalizar o site">Personalizar o site</button>
   <div class="studio-panel" id="studioPanel" hidden>
     <div class="studio-head"><strong>Personalizar o site</strong><button id="studioClose" aria-label="Fechar painel">✕</button></div>
     <span class="studio-label">Tipo de site</span>
@@ -526,7 +253,6 @@
       <button class="chip active" data-theme-value="light" aria-pressed="true">Claro</button>
       <button class="chip" data-theme-value="dark" aria-pressed="false">Escuro</button>
     </div>
-    <label class="switch-row"><input type="checkbox" id="presentationToggle" /><span></span> Modo apresentação (explica cada função)</label>
     <p class="studio-note">Ferramenta só desta demonstração: no site final do cliente, este painel não aparece. Carrinho só em Loja/Restaurante; em apresentação profissional, fica oculto. Dica: abra já no nicho do prospect com <code>?nicho=advocacia</code> no link.</p>
   </div>
 
@@ -542,7 +268,7 @@
       </div>
       <input id="cartName" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" />
       <div id="cartAddressWrap"><input id="cartAddress" placeholder="Endereço, bairro ou cidade/CEP" autocomplete="street-address" aria-label="Endereço de entrega" /></div>
-      <label class="switch-row"><input type="checkbox" id="cartGift" /><span></span> 🎁 É para presente</label>
+      <label class="switch-row"><input type="checkbox" id="cartGift" /><span></span> É para presente</label>
       <div id="cartGiftWrap" hidden><textarea id="cartGiftMessage" rows="2" placeholder="Mensagem para o cartão"></textarea></div>
     </div>
     <div class="drawer-foot">
@@ -560,12 +286,6 @@
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar foto">✕</button>
-    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
-    <figure><img id="lightboxImage" alt="" /><figcaption id="lightboxCaption"></figcaption></figure>
-    <button class="lightbox-nav next" id="lightboxNext" aria-label="Próxima foto">›</button>
-  </div>
 
   <a class="float-whatsapp whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><strong>WhatsApp</strong></a>
   <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>

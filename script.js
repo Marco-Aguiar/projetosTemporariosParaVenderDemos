@@ -25,11 +25,52 @@ const PALETTES = {
 };
 
 // Item unificado: serviço profissional ou item de catálogo.
-// price só é usado em planos/simulador profissional e no carrinho de loja/restaurante.
+// price só é usado no carrinho de loja/restaurante.
 const item = (id, icon, title, desc, extra = {}) => ({ id, icon, title, desc, cat:"Geral", price:0, img:"", tag:"", for:"self", style:"classic", ...extra });
 // Membro de equipe ilustrativo: nome, cargo, especialidade (filtro), credenciais, foto.
 const member = (name, role, cat, credentials, img) => ({ name, role, cat, credentials, img });
 const portrait = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=75`;
+// Ícones profissionais em SVG inline (estilo line icons/Lucide),
+// desenhados no código: sem emoji e sem dependência de CDN.
+const ICON_PATHS = {
+  sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+  syringe:'<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-10 1 8-2 14-7 15"/><path d="M4 21c4-6 8-10 12-12"/>',
+  droplets:'<path d="M12 3s6 6.3 6 11a6 6 0 0 1-12 0c0-4.7 6-11 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
+  microscope:'<path d="M10 2v6"/><path d="M14 2v4"/><path d="M12 6a4 4 0 0 1 4 4v1H8v-1a4 4 0 0 1 4-4z"/><path d="M12 11v3a5 5 0 0 0 5 5h3"/><path d="M5 22h14"/><path d="M8 15h8"/>',
+  clipboard:'<rect x="6" y="4" width="12" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 12h6M9 16h4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6"/><path d="M17.5 14.4c2 .8 3.5 2.8 3.5 5.6"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  home:'<path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  shield:'<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  scale:'<path d="M12 3v18"/><path d="M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6z"/><path d="M19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+  wand:'<path d="m6 21 9-9"/><path d="M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4z"/><path d="M20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11z"/>',
+  baby:'<circle cx="12" cy="12" r="9"/><path d="M12 3c1.5 1.2 1.5 3 0 4"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/>',
+  ruler:'<rect x="3" y="9" width="18" height="6" rx="1" transform="rotate(-30 12 12)"/><path d="m8 13 1.5 1.5M11 11l1.5 1.5M14 9l1.5 1.5"/>',
+  stethoscope:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M6 3H4m12 0h-2"/><path d="M10 13v3a5 5 0 0 0 5 5h1a4 4 0 0 0 4-4v-1"/><circle cx="20" cy="12" r="2"/>',
+  heart:'<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3.5 3.5 0 0 0-1 6.8A3.5 3.5 0 0 0 9 20V6a3 3 0 0 0 0-2z"/><path d="M15 4a3 3 0 0 1 3 3 3.5 3.5 0 0 1 1 6.8A3.5 3.5 0 0 1 15 20V6a3 3 0 0 1 0-2z"/>',
+  salad:'<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M7 13c-1-3 1-6 4-6 1-2 4-3 6-1 2 0 3 2 2 4-1 2-3 3-5 3"/><path d="M9 21h6"/>',
+  bone:'<path d="M7 10a2.5 2.5 0 1 1 3-3l4 4a2.5 2.5 0 1 1 3 3 2.5 2.5 0 1 1-3 3l-4-4a2.5 2.5 0 1 1-3-3z"/>',
+  sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3z"/><path d="M6 20v-2m12 2v-2"/>',
+  building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2"/><path d="M10 21v-3h4v3"/>',
+  hammer:'<path d="m14 5 5 5L9.5 19.5a2.1 2.1 0 0 1-3-3L16 7"/><path d="m13 4 3-2 5 5-2 3"/>',
+  lightbulb:'<path d="M9 18h6M10 22h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>',
+  utensils:'<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11"/><path d="M17 3c-1.5 2-2 5-2 8h2v10M17 3v8"/>',
+  chef:'<path d="M7 13.5A4 4 0 0 1 8.5 6a5 5 0 0 1 7 0A4 4 0 0 1 17 13.5V18H7v-4.5z"/><path d="M7 21h10"/>',
+  flame:'<path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.7 3 6a8 8 0 0 1-16 0c0-4 3-6 5-9 1 1.5 2 2.5 3 3 0-1 0-2 0-3z"/>',
+  pizza:'<path d="M4 5c5-2 11-2 16 0L12 21 4 5z"/><path d="M4 5c5 2 11 2 16 0"/><circle cx="10" cy="10" r="1.4"/><circle cx="14" cy="13" r="1.4"/>',
+  package:'<path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+  gift:'<rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11"/><path d="M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
+  citrus:'<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 2-3 4-3 0 2-1.5 3.5-4 3z"/><path d="M12 9v8M8.5 10.5l7 5M15.5 10.5l-7 5"/>',
+  flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5c-2-2-2-5 0-6.5 2 1.5 2 4.5 0 6.5zM14.5 12c2-2 5-2 6.5 0-1.5 2-4.5 2-6.5 0zM12 14.5c2 2 2 5 0 6.5-2-1.5-2-4.5 0-6.5zM9.5 12c-2 2-5 2-6.5 0 1.5-2 4.5-2 6.5 0z"/>',
+  cross:'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"/>'
+};
+const iconSvg = (name, cls = "line-icon") =>
+  `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name] || ICON_PATHS.sparkles}</svg>`;
+
 
 // ============================================================
 // DADOS POR NICHO
@@ -39,7 +80,7 @@ const portrait = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fi
 const NICHES = {
   medicina: {
     type:"profissional", label:"Medicina", palette:"teal",
-    brand:"Dra. Exemplo", subtitle:"Medicina estética", icon:"✦",
+    brand:"Dra. Exemplo", subtitle:"Medicina estética", icon:"sparkles",
     place:"Clínica", placeGender:"a", badgeSuffix:"Resposta rápida no WhatsApp",
     title:"Cuidado especializado para você se sentir bem, com confiança.",
     text:"Atendimento humanizado, avaliação individual e um plano claro desde o primeiro contato. Clique, escolha o melhor horário e fale direto com a equipe.",
@@ -49,15 +90,13 @@ const NICHES = {
     aboutTitle:"Experiência, escuta e um plano feito para o seu momento.",
     aboutText:"Aqui entra a história da médica, formação, especialidades e o jeito de atender. Quem chega pelo Instagram ou pelo Google entende em segundos por que confiar e como agendar.",
     checks:["Avaliação individual, sem protocolo genérico","Explicação clara de cada etapa","Acompanhamento pós-procedimento","Ambiente acolhedor e sigiloso"],
-    trust:["Atendimento humanizado","Resposta rápida","Localização fácil","Pagamento facilitado","Sigilo e ética profissional"],
-    marquee:["Avaliação individual","Agendamento no WhatsApp","Resultados naturais","Acompanhamento contínuo"],
     items:[
-      item("med1","✨","Avaliação estética","Análise completa do rosto e da pele para indicar o melhor caminho.",{for:"self",style:"classic"}),
-      item("med2","💉","Harmonização facial","Resultados naturais, respeitando seus traços e sua identidade.",{for:"self",style:"modern"}),
-      item("med3","🌿","Tratamento de melasma","Protocolo personalizado para manchas, com acompanhamento contínuo.",{for:"self",style:"classic"}),
-      item("med4","🧴","Skinbooster e hidratação","Pele viçosa e hidratada de dentro para fora.",{for:"gift",style:"modern"}),
-      item("med5","🔬","Dermatologia clínica","Acne, rosácea, dermatites e saúde da pele em todas as fases.",{for:"share",style:"classic"}),
-      item("med6","📋","Check-up preventivo","Consulta completa com solicitação e leitura de exames.",{for:"share",style:"surprise"})
+      item("med1","sparkles","Avaliação estética","Análise completa do rosto e da pele para indicar o melhor caminho.",{for:"self",style:"classic"}),
+      item("med2","syringe","Harmonização facial","Resultados naturais, respeitando seus traços e sua identidade.",{for:"self",style:"modern"}),
+      item("med3","leaf","Tratamento de melasma","Protocolo personalizado para manchas, com acompanhamento contínuo.",{for:"self",style:"classic"}),
+      item("med4","droplets","Skinbooster e hidratação","Pele viçosa e hidratada de dentro para fora.",{for:"gift",style:"modern"}),
+      item("med5","microscope","Dermatologia clínica","Acne, rosácea, dermatites e saúde da pele em todas as fases.",{for:"share",style:"classic"}),
+      item("med6","clipboard","Check-up preventivo","Consulta completa com solicitação e leitura de exames.",{for:"share",style:"surprise"})
     ],
     team:[
       member("Dra. Exemplo","Médica responsável","Estética","CRM-SP 000.000 · Dermatologia e medicina estética",portrait("1559839734-2b71ea197ec2")),
@@ -65,12 +104,11 @@ const NICHES = {
       member("Dra. Camila Exemplo","Médica","Estética","CRM-SP 000.000 · Harmonização facial natural",portrait("1594824476967-48c8b964273f"))
     ],
     serviceDetail:{ duration:"50 minutos", priceFrom:250, prep:["Traga exames recentes, se tiver","Evite maquiagem no dia da avaliação facial","Liste medicamentos em uso"], care:["Retorno de acompanhamento incluído","Orientações pós-procedimento por escrito","Suporte no WhatsApp após o atendimento"] },
-    plans:[["Primeira avaliação",250,"Consulta completa e plano de tratamento"],["Tratamento essencial",890,"Protocolo inicial com retorno incluído"],["Protocolo completo",1890,"Acompanhamento por 90 dias e suporte no WhatsApp"]],
-    quote:{ unit:"sessões", base:220, qty:4, extras:[["Avaliação detalhada",80],["Retorno incluído",60],["Suporte prioritário no WhatsApp",40]] }
+    plans:[["Primeira avaliação",250,"Consulta completa e plano de tratamento"],["Tratamento essencial",890,"Protocolo inicial com retorno incluído"],["Protocolo completo",1890,"Acompanhamento por 90 dias e suporte no WhatsApp"]]
   },
   advocacia: {
     type:"profissional", label:"Advocacia", palette:"ouro",
-    brand:"Exemplo Advocacia", subtitle:"Advocacia especializada", icon:"⚖",
+    brand:"Exemplo Advocacia", subtitle:"Advocacia especializada", icon:"scale",
     place:"Escritório", placeGender:"o", badgeSuffix:"Primeira conversa sem compromisso",
     title:"Seus direitos defendidos com estratégia, clareza e proximidade.",
     text:"Você explica seu caso, entende os caminhos possíveis e recebe uma orientação honesta antes de qualquer decisão. Sem juridiquês.",
@@ -80,15 +118,13 @@ const NICHES = {
     aboutTitle:"Advocacia técnica, humana e transparente do início ao fim.",
     aboutText:"Aqui entram a trajetória do escritório, áreas de atuação e diferenciais. O cliente entende rapidamente se o escritório resolve o problema dele e como começar.",
     checks:["Análise honesta do caso, sem promessa vazia","Atualização em cada etapa do processo","Honorários claros antes de assinar","Atendimento presencial e online"],
-    trust:["Sigilo absoluto","Primeira conversa clara","Honorários transparentes","Atendimento online","Atualização do caso"],
-    marquee:["Análise do caso","Sigilo absoluto","Sem juridiquês","Atendimento online"],
     items:[
-      item("adv1","👨‍👩‍👧","Família e sucessões","Divórcio, guarda, pensão, inventário e testamento com condução sensível.",{for:"share",style:"classic"}),
-      item("adv2","💼","Direito trabalhista","Verbas rescisórias, horas extras, assédio e acordos.",{for:"self",style:"classic"}),
-      item("adv3","🏠","Direito imobiliário","Compra e venda, locação, despejo e regularização de imóveis.",{for:"share",style:"modern"}),
-      item("adv4","🛡️","Previdenciário","Aposentadoria, benefícios negados e revisão de benefício.",{for:"self",style:"classic"}),
-      item("adv5","📄","Contratos","Elaboração e revisão para você assinar com segurança.",{for:"gift",style:"modern"}),
-      item("adv6","⚖️","Direito do consumidor","Cobrança indevida, negativação e problemas com empresas.",{for:"self",style:"surprise"})
+      item("adv1","users","Família e sucessões","Divórcio, guarda, pensão, inventário e testamento com condução sensível.",{for:"share",style:"classic"}),
+      item("adv2","briefcase","Direito trabalhista","Verbas rescisórias, horas extras, assédio e acordos.",{for:"self",style:"classic"}),
+      item("adv3","home","Direito imobiliário","Compra e venda, locação, despejo e regularização de imóveis.",{for:"share",style:"modern"}),
+      item("adv4","shield","Previdenciário","Aposentadoria, benefícios negados e revisão de benefício.",{for:"self",style:"classic"}),
+      item("adv5","file","Contratos","Elaboração e revisão para você assinar com segurança.",{for:"gift",style:"modern"}),
+      item("adv6","scale","Direito do consumidor","Cobrança indevida, negativação e problemas com empresas.",{for:"self",style:"surprise"})
     ],
     team:[
       member("Dra. Exemplo","Sócia-fundadora","Família","OAB/SP 000.000 · Família e sucessões há 12 anos",portrait("1573496359142-b8d87734a5a2")),
@@ -96,12 +132,11 @@ const NICHES = {
       member("Dra. Camila Exemplo","Advogada associada","Previdenciário","OAB/SP 000.000 · Benefícios e aposentadorias",portrait("1580489944761-15a19d654956"))
     ],
     serviceDetail:{ duration:"60 minutos", priceFrom:200, prep:["Separe documentos do caso (contratos, notificações)","Traga documento com foto","Anote prazos e datas importantes"], care:["Sigilo absoluto garantido","Atualização em cada etapa","Honorários claros antes de assinar"] },
-    plans:[["Consulta inicial",200,"Análise do caso e próximos passos"],["Atuação essencial",1500,"Processo ou acordo com acompanhamento"],["Assessoria completa",2900,"Acompanhamento contínuo para você ou sua empresa"]],
-    quote:{ unit:"etapas do caso", base:450, qty:3, extras:[["Análise de documentos",180],["Reunião extra",150],["Acompanhamento prioritário",200]] }
+    plans:[["Consulta inicial",200,"Análise do caso e próximos passos"],["Atuação essencial",1500,"Processo ou acordo com acompanhamento"],["Assessoria completa",2900,"Acompanhamento contínuo para você ou sua empresa"]]
   },
   odontologia: {
     type:"profissional", label:"Odontologia", palette:"azul",
-    brand:"Dr. Exemplo", subtitle:"Odontologia estética", icon:"◍",
+    brand:"Dr. Exemplo", subtitle:"Odontologia estética", icon:"smile",
     place:"Clínica", placeGender:"a", badgeSuffix:"Planejamento digital do sorriso",
     title:"Um sorriso bonito, saudável e do seu jeito.",
     text:"Tecnologia, conforto e planejamento visual para você enxergar o resultado antes de começar o tratamento.",
@@ -111,15 +146,13 @@ const NICHES = {
     aboutTitle:"Odontologia moderna, sem dor e sem surpresa no orçamento.",
     aboutText:"Aqui entram formação, tecnologia da clínica e diferenciais. O paciente perde o medo, entende o tratamento e agenda com confiança.",
     checks:["Planejamento digital do sorriso","Anestesia computadorizada e conforto","Orçamento fechado antes de começar","Parcelamento facilitado"],
-    trust:["Sem dor","Planejamento digital","Orçamento fechado","Parcelamento","Avaliação completa"],
-    marquee:["Sorriso natural","Implantes","Clareamento","Alinhadores invisíveis"],
     items:[
-      item("odo1","😁","Lentes e facetas","Transformação do sorriso com naturalidade e precisão.",{for:"self",style:"modern"}),
-      item("odo2","🦷","Implantes dentários","Recupere função e estética com planejamento seguro.",{for:"self",style:"classic"}),
-      item("odo3","✨","Clareamento dental","Dentes mais brancos com protocolo supervisionado.",{for:"gift",style:"modern"}),
-      item("odo4","🧒","Odontopediatria","Cuidado leve e divertido para as crianças.",{for:"share",style:"classic"}),
-      item("odo5","📐","Ortodontia invisível","Alinhadores transparentes, sem aparelho metálico.",{for:"self",style:"surprise"}),
-      item("odo6","🩺","Clínica geral","Limpeza, restaurações e prevenção para toda a família.",{for:"share",style:"classic"})
+      item("odo1","smile","Lentes e facetas","Transformação do sorriso com naturalidade e precisão.",{for:"self",style:"modern"}),
+      item("odo2","sparkles","Implantes dentários","Recupere função e estética com planejamento seguro.",{for:"self",style:"classic"}),
+      item("odo3","wand","Clareamento dental","Dentes mais brancos com protocolo supervisionado.",{for:"gift",style:"modern"}),
+      item("odo4","baby","Odontopediatria","Cuidado leve e divertido para as crianças.",{for:"share",style:"classic"}),
+      item("odo5","ruler","Ortodontia invisível","Alinhadores transparentes, sem aparelho metálico.",{for:"self",style:"surprise"}),
+      item("odo6","stethoscope","Clínica geral","Limpeza, restaurações e prevenção para toda a família.",{for:"share",style:"classic"})
     ],
     team:[
       member("Dr. Exemplo","Dentista responsável","Estética","CRO-SP 00.000 · Lentes, facetas e reabilitação",portrait("1622253692010-333f2da6031d")),
@@ -127,12 +160,11 @@ const NICHES = {
       member("Dra. Juliana Exemplo","Dentista","Infantil","CRO-SP 00.000 · Odontopediatria e ortodontia",portrait("1559839734-2b71ea197ec2"))
     ],
     serviceDetail:{ duration:"60 minutos", priceFrom:150, prep:["Traga radiografias recentes, se tiver","Informe alergias e medicamentos","Chegue 10 minutos antes"], care:["Orçamento fechado antes de começar","Retorno de revisão incluído","Orientações de higiene personalizadas"] },
-    plans:[["Avaliação completa",150,"Exame, fotos e plano de tratamento"],["Clareamento",990,"Protocolo completo com moldeiras"],["Reabilitação do sorriso",4900,"Planejamento digital e acompanhamento total"]],
-    quote:{ unit:"sessões", base:280, qty:4, extras:[["Planejamento digital",250],["Moldeiras personalizadas",180],["Retorno de revisão",90]] }
+    plans:[["Avaliação completa",150,"Exame, fotos e plano de tratamento"],["Clareamento",990,"Protocolo completo com moldeiras"],["Reabilitação do sorriso",4900,"Planejamento digital e acompanhamento total"]]
   },
   clinica: {
     type:"profissional", label:"Clínica", palette:"violeta",
-    brand:"Clínica Exemplo", subtitle:"Saúde integrada", icon:"+",
+    brand:"Clínica Exemplo", subtitle:"Saúde integrada", icon:"cross",
     place:"Clínica", placeGender:"a", badgeSuffix:"Atendimento integrado",
     title:"Sua saúde cuidada por uma equipe completa, perto de você.",
     text:"Consultas, exames e acompanhamento com agendamento simples pelo WhatsApp e horários que cabem na sua rotina.",
@@ -142,15 +174,13 @@ const NICHES = {
     aboutTitle:"Uma equipe, um prontuário, um cuidado contínuo.",
     aboutText:"Aqui entram as especialidades, convênios atendidos e diferenciais da clínica. O paciente encontra tudo em um lugar só e agenda sem burocracia.",
     checks:["Agendamento em menos de 1 minuto","Equipe multidisciplinar integrada","Resultados de exame pelo celular","Horários estendidos para quem trabalha"],
-    trust:["Equipe completa","Agendamento rápido","Exames no local","Horário estendido","Cuidado contínuo"],
-    marquee:["Saúde integrada","Agendamento no WhatsApp","Exames","Equipe multidisciplinar"],
     items:[
-      item("cli1","🩺","Clínica médica","Consulta completa e acompanhamento da sua saúde.",{for:"self",style:"classic"}),
-      item("cli2","❤️","Cardiologia","Prevenção, exames e cuidado com o coração.",{for:"self",style:"classic"}),
-      item("cli3","🧠","Psicologia","Terapia individual, casal e família.",{for:"share",style:"modern"}),
-      item("cli4","🥗","Nutrição","Plano alimentar realista para o seu objetivo.",{for:"self",style:"modern"}),
-      item("cli5","🦴","Fisioterapia","Reabilitação e tratamento da dor.",{for:"gift",style:"classic"}),
-      item("cli6","🔬","Exames laboratoriais","Coleta no local com resultado rápido.",{for:"share",style:"surprise"})
+      item("cli1","stethoscope","Clínica médica","Consulta completa e acompanhamento da sua saúde.",{for:"self",style:"classic"}),
+      item("cli2","heart","Cardiologia","Prevenção, exames e cuidado com o coração.",{for:"self",style:"classic"}),
+      item("cli3","brain","Psicologia","Terapia individual, casal e família.",{for:"share",style:"modern"}),
+      item("cli4","salad","Nutrição","Plano alimentar realista para o seu objetivo.",{for:"self",style:"modern"}),
+      item("cli5","bone","Fisioterapia","Reabilitação e tratamento da dor.",{for:"gift",style:"classic"}),
+      item("cli6","microscope","Exames laboratoriais","Coleta no local com resultado rápido.",{for:"share",style:"surprise"})
     ],
     team:[
       member("Dra. Exemplo","Diretora clínica","Clínica médica","CRM-SP 000.000 · Clínica médica integrada",portrait("1559839734-2b71ea197ec2")),
@@ -158,12 +188,11 @@ const NICHES = {
       member("Camila Exemplo","Psicóloga","Psicologia","CRP 00/000.000 · Terapia individual e de casal",portrait("1573497019940-1c28c88b4f3e"))
     ],
     serviceDetail:{ duration:"40 minutos", priceFrom:220, prep:["Traga exames recentes e lista de medicamentos","Chegue 10 minutos antes para cadastro","Informe convênio, se for usar"], care:["Resultados de exame pelo celular","Retorno orientado pela equipe","Prontuário integrado entre especialidades"] },
-    plans:[["Consulta avulsa",220,"Com qualquer especialidade da clínica"],["Plano cuidado",590,"Consultas e exames de rotina inclusos"],["Plano família",990,"Cuidado completo para até 4 pessoas"]],
-    quote:{ unit:"consultas", base:220, qty:4, extras:[["Exames de rotina",160],["Retorno incluído",80],["Acompanhamento no WhatsApp",50]] }
+    plans:[["Consulta avulsa",220,"Com qualquer especialidade da clínica"],["Plano cuidado",590,"Consultas e exames de rotina inclusos"],["Plano família",990,"Cuidado completo para até 4 pessoas"]]
   },
   studio: {
     type:"profissional", label:"Studio", palette:"rosa",
-    brand:"Studio Exemplo", subtitle:"Arquitetura e interiores", icon:"⌂",
+    brand:"Studio Exemplo", subtitle:"Arquitetura e interiores", icon:"home",
     place:"Studio", placeGender:"o", badgeSuffix:"Projetos em todo o Brasil",
     title:"Espaços que contam a sua história, do conceito à entrega.",
     text:"Projeto autoral, orçamento transparente e acompanhamento de obra para você tirar a ideia do papel sem dor de cabeça.",
@@ -173,15 +202,13 @@ const NICHES = {
     aboutTitle:"Design com identidade, técnica e respeito ao seu orçamento.",
     aboutText:"Aqui entram portfólio, estilo e processo de trabalho. O cliente visualiza o resultado, entende as etapas e pede orçamento com confiança.",
     checks:["Estudo preliminar sem compromisso","Imagens 3D realistas do projeto","Lista de compras e orçamento detalhado","Acompanhamento de obra opcional"],
-    trust:["Projeto autoral","Imagens 3D","Orçamento transparente","Todo o Brasil","Acompanhamento de obra"],
-    marquee:["Arquitetura","Interiores","Projetos 3D","Reformas planejadas"],
     items:[
-      item("stu1","🏡","Projeto residencial","Casas e apartamentos pensados para o seu jeito de viver.",{for:"share",style:"classic"}),
-      item("stu2","🛋️","Design de interiores","Ambientes completos, do layout à decoração.",{for:"self",style:"modern"}),
-      item("stu3","🏢","Projetos comerciais","Lojas, clínicas e escritórios que vendem mais.",{for:"share",style:"modern"}),
-      item("stu4","🔨","Reformas","Reforma planejada, sem estouro de prazo e orçamento.",{for:"self",style:"classic"}),
-      item("stu5","💡","Consultoria express","Soluções rápidas para um ambiente específico.",{for:"gift",style:"surprise"}),
-      item("stu6","📐","Projeto executivo","Detalhamento técnico completo para a obra.",{for:"self",style:"classic"})
+      item("stu1","home","Projeto residencial","Casas e apartamentos pensados para o seu jeito de viver.",{for:"share",style:"classic"}),
+      item("stu2","sofa","Design de interiores","Ambientes completos, do layout à decoração.",{for:"self",style:"modern"}),
+      item("stu3","building","Projetos comerciais","Lojas, clínicas e escritórios que vendem mais.",{for:"share",style:"modern"}),
+      item("stu4","hammer","Reformas","Reforma planejada, sem estouro de prazo e orçamento.",{for:"self",style:"classic"}),
+      item("stu5","lightbulb","Consultoria express","Soluções rápidas para um ambiente específico.",{for:"gift",style:"surprise"}),
+      item("stu6","ruler","Projeto executivo","Detalhamento técnico completo para a obra.",{for:"self",style:"classic"})
     ],
     team:[
       member("Arq. Exemplo","Arquiteta fundadora","Residencial","CAU/SP 000.000 · Projetos residenciais autorais",portrait("1573496359142-b8d87734a5a2")),
@@ -189,14 +216,13 @@ const NICHES = {
       member("Camila Exemplo","Arquiteta","Comercial","CAU/SP 000.000 · Lojas, clínicas e escritórios",portrait("1438761681033-6461ffad8d80"))
     ],
     serviceDetail:{ duration:"Reunião de 60 minutos", priceFrom:490, prep:["Separe referências e fotos do espaço","Meça os ambientes, se possível","Defina uma faixa de investimento"], care:["Estudo preliminar sem compromisso","Imagens 3D realistas","Lista de compras e orçamento detalhado"] },
-    plans:[["Consultoria",490,"Reunião + relatório de soluções"],["Projeto de interiores",3900,"Layout, 3D e lista de compras"],["Projeto completo",8900,"Do conceito ao acompanhamento de obra"]],
-    quote:{ unit:"ambientes", base:1200, qty:3, extras:[["Imagens 3D extras",600],["Lista de compras detalhada",350],["Acompanhamento de obra",900]] }
+    plans:[["Consultoria",490,"Reunião + relatório de soluções"],["Projeto de interiores",3900,"Layout, 3D e lista de compras"],["Projeto completo",8900,"Do conceito ao acompanhamento de obra"]]
   },
 
   // ----- Loja/Restaurante: únicos nichos com catálogo e carrinho -----
   restaurante: {
     type:"loja", label:"Restaurante", palette:"coral",
-    brand:"Sabor & Arte", subtitle:"Restaurante · Delivery", icon:"🍽️",
+    brand:"Sabor & Arte", subtitle:"Restaurante · Delivery", icon:"utensils",
     place:"Restaurante", placeGender:"o", badgeSuffix:"Delivery e retirada",
     title:"Comida de verdade, pedida em segundos.",
     text:"Cardápio digital, pedido no WhatsApp e reserva de mesa em uma página rápida, bonita e pensada para o celular.",
@@ -207,17 +233,15 @@ const NICHES = {
     aboutTitle:"Cozinha autoral, ingredientes frescos e pedido sem burocracia.",
     aboutText:"Aqui entram a história do restaurante, o chef e os diferenciais. O cliente vê o cardápio, monta o pedido e envia pronto para o WhatsApp.",
     checks:["Ingredientes frescos todos os dias","Delivery e retirada no balcão","Reserva de mesa pelo WhatsApp","Opções para compartilhar"],
-    trust:["Delivery rápido","Retirada no balcão","Reserva online","Ingredientes frescos","Pedido no WhatsApp"],
-    marquee:["Cardápio digital","Pedido no WhatsApp","Reserva de mesa","Delivery","Prato do dia"],
     items:[
-      item("res1","🍽️","Filé com legumes assados","Carne macia, legumes na manteiga e molho da casa.",{cat:"Pratos",price:38.9,tag:"Mais pedido",for:"self",style:"classic",img:"https://images.pexels.com/photos/299348/pexels-photo-299348.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res2","👨‍🍳","Prato do chef","Empratamento de restaurante, sabor de casa.",{cat:"Pratos",price:46,for:"share",style:"modern",img:"https://images.pexels.com/photos/1327393/pexels-photo-1327393.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res3","🍖","Cordeiro com polenta","Receita especial para ocasiões diferentes.",{cat:"Pratos",price:52,tag:"Especial",for:"gift",style:"surprise",img:"https://images.pexels.com/photos/3659862/pexels-photo-3659862.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res4","🥗","Marmita fit colorida","Leve, equilibrada e cheia de sabor.",{cat:"Marmitas",price:29.9,for:"self",style:"modern",img:"https://images.pexels.com/photos/1640771/pexels-photo-1640771.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res5","🍕","Pizza individual artesanal","Massa fina, muito sabor, tamanho certo.",{cat:"Pizzas",price:34,tag:"Novo",for:"share",style:"classic",img:"https://images.pexels.com/photos/6223196/pexels-photo-6223196.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res6","🍕","Pizza de calabresa","A clássica, bem recheada.",{cat:"Pizzas",price:32,for:"share",style:"classic",img:"https://images.pexels.com/photos/6223198/pexels-photo-6223198.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res7","📦","Kit semana","Várias marmitas para abastecer a semana.",{cat:"Kits",price:189,for:"self",style:"modern",img:"https://images.pexels.com/photos/1640775/pexels-photo-1640775.jpeg?auto=compress&cs=tinysrgb&w=800"}),
-      item("res8","🎁","Kit variado do chef","Seleção para experimentar de tudo.",{cat:"Kits",price:219,tag:"Presente",for:"gift",style:"surprise",img:"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800"})
+      item("res1","utensils","Filé com legumes assados","Carne macia, legumes na manteiga e molho da casa.",{cat:"Pratos",price:38.9,tag:"Mais pedido",for:"self",style:"classic",img:"https://images.pexels.com/photos/299348/pexels-photo-299348.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res2","chef","Prato do chef","Empratamento de restaurante, sabor de casa.",{cat:"Pratos",price:46,for:"share",style:"modern",img:"https://images.pexels.com/photos/1327393/pexels-photo-1327393.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res3","flame","Cordeiro com polenta","Receita especial para ocasiões diferentes.",{cat:"Pratos",price:52,tag:"Especial",for:"gift",style:"surprise",img:"https://images.pexels.com/photos/3659862/pexels-photo-3659862.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res4","salad","Marmita fit colorida","Leve, equilibrada e cheia de sabor.",{cat:"Marmitas",price:29.9,for:"self",style:"modern",img:"https://images.pexels.com/photos/1640771/pexels-photo-1640771.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res5","pizza","Pizza individual artesanal","Massa fina, muito sabor, tamanho certo.",{cat:"Pizzas",price:34,tag:"Novo",for:"share",style:"classic",img:"https://images.pexels.com/photos/6223196/pexels-photo-6223196.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res6","pizza","Pizza de calabresa","A clássica, bem recheada.",{cat:"Pizzas",price:32,for:"share",style:"classic",img:"https://images.pexels.com/photos/6223198/pexels-photo-6223198.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res7","package","Kit semana","Várias marmitas para abastecer a semana.",{cat:"Kits",price:189,for:"self",style:"modern",img:"https://images.pexels.com/photos/1640775/pexels-photo-1640775.jpeg?auto=compress&cs=tinysrgb&w=800"}),
+      item("res8","gift","Kit variado do chef","Seleção para experimentar de tudo.",{cat:"Kits",price:219,tag:"Presente",for:"gift",style:"surprise",img:"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800"})
     ],
     team:[
       member("Chef Exemplo","Chef de cozinha","Cozinha","Cozinha autoral e menu sazonal",portrait("1577219491135-ce391730fb2c")),
@@ -225,12 +249,11 @@ const NICHES = {
       member("Camila Exemplo","Pizzaiola","Cozinha","Massas artesanais de fermentação lenta",portrait("1580489944761-15a19d654956"))
     ],
     serviceDetail:{ duration:"Preparo confirmado no pedido", priceFrom:0, prep:["Informe alergias e restrições no pedido","Confirme endereço ou retirada","Para eventos, peça com antecedência"], care:["Ingredientes frescos do dia","Embalagem para manter temperatura","Pedido confirmado pelo WhatsApp"] },
-    plans:[],
-    quote:{ unit:"pessoas no evento", base:65, qty:20, extras:[["Entrega expressa",25],["Embalagem especial",15],["Personalização",20]] }
+    plans:[["Combo individual",49,"Prato principal + acompanhamento + bebida"],["Combo para dois",89,"Dois pratos + entrada para compartilhar"],["Combo família",159,"Pratos para a família + acompanhamentos"]]
   },
   loja: {
     type:"loja", label:"Loja", palette:"esmeralda",
-    brand:"Aroma & Alma", subtitle:"Loja · Produtos artesanais", icon:"🕯️",
+    brand:"Aroma & Alma", subtitle:"Loja · Produtos artesanais", icon:"flame",
     place:"Loja", placeGender:"a", badgeSuffix:"Envio para todo o Brasil",
     title:"Produtos que encantam e chegam na sua porta.",
     text:"Vitrine online com carrinho, kits para presente e atendimento direto no WhatsApp, sem complicação.",
@@ -241,17 +264,15 @@ const NICHES = {
     aboutTitle:"Feito à mão, com propósito em cada detalhe.",
     aboutText:"Aqui entram a história da marca, o processo artesanal e os diferenciais. O cliente monta o pedido e envia pronto para o WhatsApp.",
     checks:["Produção artesanal em pequenos lotes","Kits prontos para presentear","Mensagem personalizada no cartão","Envio para todo o Brasil"],
-    trust:["Artesanal","Kits para presente","Envio nacional","Pedido no WhatsApp","Feito à mão"],
-    marquee:["Vitrine online","Kits para presente","Carrinho","Pedido no WhatsApp","Lançamentos"],
     items:[
-      item("loj1","🕯️","Vela Lavanda & Alecrim","Aroma herbal para desacelerar.",{cat:"Velas",price:59.9,tag:"Mais amada",for:"self",style:"classic",img:"https://images.unsplash.com/photo-1602607203588-d6d0eda790e3?auto=format&fit=crop&w=800&q=75"}),
-      item("loj2","🕯️","Vela Baunilha & Âmbar","Doce, quente e envolvente.",{cat:"Velas",price:64.9,for:"self",style:"classic",img:"https://images.unsplash.com/photo-1596568840418-5f4db2029de0?auto=format&fit=crop&w=800&q=75"}),
-      item("loj3","🍋","Vela Limão Siciliano","Cítrica e fresca.",{cat:"Velas",price:54.9,for:"share",style:"modern",img:"https://images.unsplash.com/photo-1643122966676-29e8597257f7?auto=format&fit=crop&w=800&q=75"}),
-      item("loj4","🎁","Trio de velas","Três aromas em um kit lindo.",{cat:"Kits",price:169,tag:"Kit",for:"gift",style:"classic",img:"https://images.unsplash.com/photo-1643122966895-380f2a0fe570?auto=format&fit=crop&w=800&q=75"}),
-      item("loj5","🌿","Difusor de varetas","Perfuma o dia todo, sem chama.",{cat:"Difusores",price:79.9,for:"gift",style:"modern",img:"https://images.unsplash.com/photo-1750433101196-604c1741a012?auto=format&fit=crop&w=800&q=75"}),
-      item("loj6","🏺","Difusor em vidro âmbar","Elegante em qualquer canto.",{cat:"Difusores",price:89.9,for:"self",style:"modern",img:"https://images.unsplash.com/photo-1766984702326-1340e8dd38f0?auto=format&fit=crop&w=800&q=75"}),
-      item("loj7","🧼","Sabonetes artesanais","Barras aromáticas feitas à mão.",{cat:"Sabonetes",price:39.9,for:"gift",style:"classic",img:"https://images.unsplash.com/photo-1546552768-9e3a94b38a59?auto=format&fit=crop&w=800&q=75"}),
-      item("loj8","🎀","Kit difusor + vela","A dupla perfeita para presentear.",{cat:"Kits",price:149,tag:"Presente",for:"gift",style:"surprise",img:"https://images.unsplash.com/photo-1784028260705-34d9b65a95b2?auto=format&fit=crop&w=800&q=75"})
+      item("loj1","flame","Vela Lavanda & Alecrim","Aroma herbal para desacelerar.",{cat:"Velas",price:59.9,tag:"Mais amada",for:"self",style:"classic",img:"https://images.unsplash.com/photo-1602607203588-d6d0eda790e3?auto=format&fit=crop&w=800&q=75"}),
+      item("loj2","flame","Vela Baunilha & Âmbar","Doce, quente e envolvente.",{cat:"Velas",price:64.9,for:"self",style:"classic",img:"https://images.unsplash.com/photo-1596568840418-5f4db2029de0?auto=format&fit=crop&w=800&q=75"}),
+      item("loj3","citrus","Vela Limão Siciliano","Cítrica e fresca.",{cat:"Velas",price:54.9,for:"share",style:"modern",img:"https://images.unsplash.com/photo-1643122966676-29e8597257f7?auto=format&fit=crop&w=800&q=75"}),
+      item("loj4","gift","Trio de velas","Três aromas em um kit lindo.",{cat:"Kits",price:169,tag:"Kit",for:"gift",style:"classic",img:"https://images.unsplash.com/photo-1643122966895-380f2a0fe570?auto=format&fit=crop&w=800&q=75"}),
+      item("loj5","leaf","Difusor de varetas","Perfuma o dia todo, sem chama.",{cat:"Difusores",price:79.9,for:"gift",style:"modern",img:"https://images.unsplash.com/photo-1750433101196-604c1741a012?auto=format&fit=crop&w=800&q=75"}),
+      item("loj6","flower","Difusor em vidro âmbar","Elegante em qualquer canto.",{cat:"Difusores",price:89.9,for:"self",style:"modern",img:"https://images.unsplash.com/photo-1766984702326-1340e8dd38f0?auto=format&fit=crop&w=800&q=75"}),
+      item("loj7","droplets","Sabonetes artesanais","Barras aromáticas feitas à mão.",{cat:"Sabonetes",price:39.9,for:"gift",style:"classic",img:"https://images.unsplash.com/photo-1546552768-9e3a94b38a59?auto=format&fit=crop&w=800&q=75"}),
+      item("loj8","gift","Kit difusor + vela","A dupla perfeita para presentear.",{cat:"Kits",price:149,tag:"Presente",for:"gift",style:"surprise",img:"https://images.unsplash.com/photo-1784028260705-34d9b65a95b2?auto=format&fit=crop&w=800&q=75"})
     ],
     team:[
       member("Exemplo Fundadora","Fundadora e artesã","Produção","Velas e difusores feitos à mão em pequenos lotes",portrait("1438761681033-6461ffad8d80")),
@@ -259,26 +280,11 @@ const NICHES = {
       member("Camila Exemplo","Produção","Produção","Sabonetes artesanais e controle de qualidade",portrait("1544005313-94ddf0286df2"))
     ],
     serviceDetail:{ duration:"Envio confirmado no pedido", priceFrom:0, prep:["Escolha aroma e tamanho no catálogo","Para presente, escreva a mensagem do cartão","Confirme CEP para prazo e frete"], care:["Produção em pequenos lotes","Embalagem protegida para envio","Troca em caso de avaria no transporte"] },
-    plans:[],
-    quote:{ unit:"kits", base:149, qty:5, extras:[["Entrega expressa",25],["Embalagem de presente",15],["Cartão personalizado",10]] }
+    plans:[["Kit essencial",99,"Vela + sabonete artesanal"],["Kit presente",169,"Trio de velas em embalagem para presente"],["Kit completo",249,"Difusor, vela e sabonetes"]]
   }
 };
 
-const TESTIMONIALS = [
-  ["Atendimento impecável do primeiro contato à entrega. Explicou tudo com calma e o resultado superou o que eu esperava.","Mariana S.","Depoimento ilustrativo"],
-  ["Vim pelo Instagram, chamei no WhatsApp em dois minutos e fui muito bem atendida. Recomendo.","Carlos Eduardo","Depoimento ilustrativo"],
-  ["Profissionalismo raro: pontualidade, clareza no orçamento e cuidado genuíno com cada detalhe.","Fernanda L.","Depoimento ilustrativo"],
-  ["Depois de pesquisar vários profissionais, foi aqui que me senti segura para começar.","Juliana R.","Depoimento ilustrativo"]
-];
 
-const GALLERY = [
-  ["ambiente","Recepção","https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"],
-  ["equipe","Equipe","https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"],
-  ["detalhes","Detalhes","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"],
-  ["ambiente","Sala de atendimento","https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"],
-  ["equipe","Atendimento","https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80"],
-  ["detalhes","Tecnologia","https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80"]
-];
 
 // ============================================================
 // ESTADO E HELPERS
@@ -288,10 +294,6 @@ let selectedService = "";
 let packageMode = false;
 let catalogCategory = "Todos";
 let selectedDay = new Date().getDay();
-let quoteQty = 4;
-let testimonialIndex = 0;
-let testimonialTimer;
-let quizState = { step:0, answers:[] };
 let currentPalette = "teal";
 let teamCategory = "Todos";
 let selectedProfessional = "";
@@ -310,10 +312,8 @@ const money = (v) => v.toLocaleString("pt-BR", { style:"currency", currency:"BRL
 //   dataLayer.push({ event:"whatsapp_click", niche:"medicina" })
 //   -> GTM dispara GA4 "generate_lead" e Meta Pixel "Lead".
 // Eventos emitidos: whatsapp_click, niche_change, cart_add,
-// quiz_complete, service_detail_view, team_profile_view,
-// booking_success, map_load, calendar_add, copy_address,
-// case_view, convenio_search, checklist_update, share_click,
-// copy_link, qr_download.
+// service_detail_view, team_profile_view, booking_success,
+// map_load, calendar_add e copy_address.
 // ------------------------------------------------------------
 window.dataLayer = window.dataLayer || [];
 const cleanParam = (v) => (v || "").trim().replace(/[^a-zA-Z0-9 _.\-]/g, "").slice(0, 60);
@@ -378,22 +378,6 @@ function toast(msg){
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => el.classList.remove("show"), 3000);
 }
-function tweenMoney(el, to){
-  const from = el._value || 0;
-  el._value = to;
-  const token = (el._tweenToken || 0) + 1;
-  el._tweenToken = token;
-  if(reducedMotion()){ el.textContent = money(to); return; }
-  const start = performance.now();
-  const tick = (now) => {
-    if(el._tweenToken !== token) return;
-    const p = Math.min(1, (now - start) / 650);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = money(Math.round(from + (to - from) * eased));
-    if(p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
 function isOpenNow(date = new Date()){
   const range = niche().hours[date.getDay()];
   if(!range) return false;
@@ -402,7 +386,7 @@ function isOpenNow(date = new Date()){
 }
 
 // ============================================================
-// PERSONALIZAR: tipo, nicho, cor, tema, modo apresentação
+// PERSONALIZAR: tipo, nicho, cor e tema
 // ============================================================
 function applyPalette(key){
   currentPalette = key;
@@ -446,10 +430,6 @@ $("#studioTheme").addEventListener("click", (e) => {
 $("#themeBtn").addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
-$("#presentationToggle").addEventListener("change", (e) => {
-  document.body.classList.toggle("present", e.target.checked);
-  toast(e.target.checked ? "Modo apresentação ligado" : "Modo apresentação desligado");
-});
 function toggleStudio(force){
   const panel = $("#studioPanel");
   const open = typeof force === "boolean" ? force : panel.hidden;
@@ -474,7 +454,7 @@ function applyTypeVisibility(){
     document.body.classList.remove("cartbar-visible");
     $("#drawer").setAttribute("aria-hidden", "true");
   }
-  $("#heroSecondary").textContent = store ? "Ver catálogo" : "Montar meu agendamento";
+  $("#heroSecondary").textContent = store ? "Ver catálogo" : "Agendar horário";
   $("#heroSecondary").setAttribute("href", store ? "#catalogo" : "#agendamento");
   const navCta = $("#navCta");
   if(navCta) navCta.textContent = store ? "Pedir no WhatsApp" : "Agendar no WhatsApp";
@@ -493,14 +473,11 @@ function renderNiche(key){
   catalogCategory = "Todos";
   teamCategory = "Todos";
   selectedProfessional = "";
-  checklistChecked = new Set();
   selectedDay = new Date().getDay();
-  quizState = { step:0, answers:[] };
   Object.keys(cart).forEach(id => delete cart[id]);
-  quoteQty = n.quote.qty;
 
   applyPalette(n.palette);
-  $("#logoMark").textContent = n.icon;
+  $("#logoMark").innerHTML = iconSvg(n.icon, "logo-icon");
   $("#brandName").textContent = n.brand;
   $("#brandSubtitle").textContent = n.subtitle;
   $("#footerBrand").textContent = n.brand;
@@ -525,35 +502,16 @@ function renderNiche(key){
   $("#aboutTitle").textContent = n.aboutTitle;
   $("#aboutText").textContent = n.aboutText;
   $("#checkList").innerHTML = n.checks.map(c => `<li>${c}</li>`).join("");
-  $("#trustBar").innerHTML = n.trust.map(t => `<span>${t}</span>`).join("");
-  // Mockup "com site" do antes/depois acompanha o nicho escolhido.
-  $("#mockLogoMark").textContent = n.icon;
-  $("#mockBrand").textContent = n.brand;
-  $("#mockSubtitle").textContent = n.subtitle;
-  $("#mockTitle").textContent = n.title;
-  $("#mockServices").innerHTML = n.items.slice(0, 3).map(i =>
-    `<span><i aria-hidden="true">${i.icon}</i><strong>${i.title}</strong><small>${i.desc}</small></span>`).join("");
-  $("#mockAddress").textContent = `${CONFIG.address} · ${CONFIG.city}`;
-  const todayRange = n.hours[new Date().getDay()];
-  $("#mockHours").textContent = todayRange ? `Hoje: ${formatRange(todayRange)}` : "Hoje: fechado";
-  const marquee = n.marquee.map(t => `<span>${t}</span>`).join("");
-  $("#marqueeTrack").innerHTML = marquee + marquee;
 
   selectedService = n.items[0].title;
   closeDetail();
   updateSeo();
   renderServices();
   renderTeam();
-  renderHowItWorks();
   updateMap();
   renderCatalog();
   renderDayPanel();
-  renderQuiz();
-  renderQuoteControls();
   renderPlans();
-  renderCases();
-  renderPayment();
-  renderChecklist();
   renderFaq();
   $("#formService").innerHTML = n.items.map(i => `<option>${i.title}</option>`).join("");
   applyTypeVisibility();
@@ -561,10 +519,9 @@ function renderNiche(key){
   updateStatus();
   updateNextSlot();
   updateWhatsappLinks();
-  updateShare();
-  updateBuilderMessage();
   updateCart(false);
   renderSlots();
+  syncNicheParam();
   trackEvent("niche_change", { niche_label: n.label });
 }
 
@@ -620,38 +577,37 @@ function renderServices(){
   const n = niche();
   $("#servicesGrid").innerHTML = n.items.map(i => `
     <button class="service-card tilt ${i.title === selectedService ? "selected" : ""}" data-service="${i.title}">
-      <span class="service-icon" aria-hidden="true">${i.icon}</span>
+      <span class="service-icon" aria-hidden="true">${iconSvg(i.icon)}</span>
       <span class="service-title">${i.title}</span><p>${i.desc}</p>
       <strong>Ver detalhes →</strong>
     </button>`).join("");
-  $("#serviceChips").innerHTML = n.items.map(i =>
-    `<button class="chip ${i.title === selectedService ? "active" : ""}" data-service="${i.title}" aria-pressed="${i.title === selectedService}">${i.title}</button>`).join("");
   $$(".service-card").forEach(card => card.addEventListener("click", () => {
     selectService(card.dataset.service);
     openServiceDetail(card.dataset.service);
   }));
-  $$("#serviceChips .chip").forEach(chip => chip.addEventListener("click", () => selectService(chip.dataset.service)));
 }
 function selectService(service){
   selectedService = service;
   $$(".service-card").forEach(c => c.classList.toggle("selected", c.dataset.service === service));
-  $$("#serviceChips .chip").forEach(c => { const on = c.dataset.service === service; c.classList.toggle("active", on); c.setAttribute("aria-pressed", String(on)); });
   if($("#formService")) $("#formService").value = service;
-  updateBuilderMessage();
 }
 
 function renderPlans(){
   const n = niche();
+  const store = isStore();
+  $("#plansEyebrow").textContent = store ? (currentNiche === "restaurante" ? "Combos" : "Kits e combos") : "Investimento";
+  $("#plansTitle").textContent = store ? "Combos para pedir sem pensar muito" : "Opções claras, sem surpresa";
+  $("#plansText").textContent = store ? "Combos e kits ilustrativos. Peça pelo WhatsApp ou monte no catálogo." : "Valores ilustrativos para demonstração.";
   $("#plansGrid").innerHTML = n.plans.map(([name, price, desc], i) => {
     const finalPrice = packageMode ? Math.round(price * 0.85) : price;
     return `<article class="plan-card tilt ${i === 1 ? "featured" : ""}">
       <span class="plan-tag">${i === 1 ? "Mais procurado" : "Opção"}</span>
       <h3>${name}</h3>
-      <div class="price">${money(finalPrice)} <small>${packageMode ? "no pacote" : "avulso"}</small></div>
+      <div class="price">${money(finalPrice)} <small>${store ? "o combo" : packageMode ? "no pacote" : "avulso"}</small></div>
       <p>${desc}</p>
       <ul><li>Atendimento personalizado</li><li>Suporte pelo WhatsApp</li><li>Pagamento facilitado</li></ul>
       <a class="btn ${i === 1 ? "btn-primary" : "btn-ghost"}" target="_blank" rel="noopener"
-         href="${waLink(`Olá! Vi a página de ${n.brand} e quero saber mais sobre: ${name} (${money(finalPrice)}). Pode me passar os próximos passos?`)}">Quero este plano</a>
+         href="${waLink(`Olá! Vi a página de ${n.brand} e quero saber mais sobre: ${name} (${money(finalPrice)}). Pode me passar os próximos passos?`)}">${store ? "Quero este combo" : "Quero este plano"}</a>
     </article>`;
   }).join("");
 }
@@ -729,43 +685,11 @@ function renderTeam(){
 }
 function bookWith(name){
   selectedProfessional = name;
-  updateBuilderMessage();
   $("#agendamento").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
   toast(`Profissional selecionado: ${name}`);
   trackEvent("book_with_professional", { professional: name });
 }
 
-// ============================================================
-// COMO FUNCIONA (3-4 passos por nicho)
-// ============================================================
-const HOW_IT_WORKS = {
-  profissional: [
-    ["Escolha o serviço","Veja serviços, equipe e valores ilustrativos, sem compromisso."],
-    ["Monte sua mensagem","Selecione serviço, urgência e período em 10 segundos."],
-    ["Confirme no WhatsApp","A equipe confirma horário, endereço e preparo."],
-    ["Seja atendido","Chegue com documento e exames, se orientado. Retorno combinado no atendimento."]
-  ],
-  restaurante: [
-    ["Monte o pedido","Escolha itens no cardápio e quantidades."],
-    ["Envie pelo WhatsApp","Pedido, total, entrega ou retirada já formatados."],
-    ["Confirme e pague","A equipe confirma prazo e forma de pagamento."],
-    ["Receba ou retire","Delivery na sua casa ou retirada no balcão."]
-  ],
-  loja: [
-    ["Escolha os produtos","Navegue pela vitrine e monte sua sacola."],
-    ["Envie pelo WhatsApp","Pedido, total e mensagem de presente prontos."],
-    ["Confirme frete e prazo","A loja confirma CEP, prazo e pagamento."],
-    ["Receba em casa","Envio para todo o Brasil, com embalagem protegida."]
-  ]
-};
-function renderHowItWorks(){
-  const steps = HOW_IT_WORKS[currentNiche] || HOW_IT_WORKS[niche().type] || HOW_IT_WORKS.profissional;
-  $("#howTitle").textContent = isStore()
-    ? "Do clique ao recebimento, sem complicação"
-    : "Simples, do primeiro clique ao atendimento";
-  $("#howSteps").innerHTML = steps.map(([title, text], i) => `
-    <li class="step-card"><span class="step-num" aria-hidden="true">${i + 1}</span><h3>${title}</h3><p>${text}</p></li>`).join("");
-}
 
 // ============================================================
 // DETALHE (modal / folha inferior): serviço, item e perfil
@@ -781,7 +705,7 @@ function openDetail(html){
 function closeDetail(){
   if($("#detailModal").hidden) return;
   $("#detailModal").hidden = true;
-  if(!document.body.classList.contains("cart-open") && $("#lightbox").hidden) document.body.classList.remove("lock");
+  if(!document.body.classList.contains("cart-open")) document.body.classList.remove("lock");
   if(detailReturnFocus?.focus) detailReturnFocus.focus();
 }
 $("#detailClose").addEventListener("click", closeDetail);
@@ -795,7 +719,7 @@ function openServiceDetail(serviceTitle){
   trackEvent("service_detail_view", { service: found.title });
   openDetail(`
     <span class="eyebrow">${n.label}</span>
-    <h2 id="detailTitle">${found.icon} ${found.title}</h2>
+    <h2 id="detailTitle"><span class="detail-title-icon" aria-hidden="true">${iconSvg(found.icon)}</span> ${found.title}</h2>
     <p>${found.desc}</p>
     <div class="detail-meta">
       <div><small>Duração</small><strong>${d.duration}</strong></div>
@@ -935,10 +859,10 @@ function renderCatalog(){
   $("#catalogGrid").innerHTML = n.items
     .filter(i => catalogCategory === "Todos" || i.cat === catalogCategory)
     .map(i => `<article class="catalog-card tilt">
-      <div class="catalog-photo" data-lightbox-id="${i.id}" role="button" tabindex="0" aria-label="Ampliar foto de ${i.title}">
-        ${i.img ? `<img src="${i.img}" alt="${i.title}" loading="lazy" />` : `<span class="highlight-icon">${i.icon}</span>`}
+      <button type="button" class="catalog-photo" data-item-detail="${i.id}" aria-label="Ver detalhes de ${i.title}">
+        ${i.img ? `<img src="${i.img}" alt="${i.title}" loading="lazy" />` : `<span class="highlight-icon" aria-hidden="true">${iconSvg(i.icon)}</span>`}
         ${i.tag ? `<span class="catalog-tag">${i.tag}</span>` : ""}
-      </div>
+      </button>
       <div class="catalog-body">
         <span class="catalog-cat">${i.cat}</span>
         <h3>${i.title}</h3><p>${i.desc}</p>
@@ -964,7 +888,7 @@ function updateCart(bump = true){
   });
   drawCartControls();
   $("#cartList").innerHTML = items.length ? items.map(i => `<li>
-      ${i.img ? `<img src="${i.img}" alt="" />` : `<span class="drawer-icon" aria-hidden="true">${i.icon}</span>`}
+      ${i.img ? `<img src="${i.img}" alt="" />` : `<span class="drawer-icon" aria-hidden="true">${iconSvg(i.icon)}</span>`}
       <span class="drawer-name">${i.title}<small>${money(i.price)}</small></span>
       <span data-cart-control="${i.id}"></span>
     </li>`).join("") : `<li class="drawer-empty">Ainda está vazio. Escolha algo no catálogo.</li>`;
@@ -977,13 +901,13 @@ function updateCart(bump = true){
   const giftMessage = $("#cartGiftMessage").value.trim();
   const intro = `Olá! Quero fazer um pedido em ${niche().brand}:`;
   $("#sendOrder").href = waLink(items.length
-    ? `${intro}\n\n${items.map(i => `• ${cart[i.id]}x ${i.title}`).join("\n")}\n\nTotal: ${money(total)}\n${mode}${mode === "Entrega" && address ? ": " + address : ""}${gift ? `\n🎁 É para presente${giftMessage ? `: "${giftMessage}"` : ""}` : ""}${name ? "\nNome: " + name : ""}`
+    ? `${intro}\n\n${items.map(i => `• ${cart[i.id]}x ${i.title}`).join("\n")}\n\nTotal: ${money(total)}\n${mode}${mode === "Entrega" && address ? ": " + address : ""}${gift ? `\nÉ para presente${giftMessage ? `: "${giftMessage}"` : ""}` : ""}${name ? "\nNome: " + name : ""}`
     : intro);
 }
 function flyToCart(sourceEl){
   // Animação pesada: somente desktop com mouse fino e sem reduced-motion.
   if(!finePointer() || reducedMotion() || !isStore()) return;
-  const card = sourceEl.closest(".catalog-card, .highlight-item, .quiz-rec, li");
+  const card = sourceEl.closest(".catalog-card, .highlight-item, li");
   const img = card?.querySelector("img");
   const target = $("#openCart");
   if(!img || img.style.visibility === "hidden" || !target || target.hidden) return;
@@ -1073,7 +997,7 @@ function renderDayPanel(){
       ${selectedDay === today ? ` · <span class="${open ? "open" : "closed"}">${open ? "Aberto agora" : "Fechado agora"}</span>` : ""}</p>
     <div class="highlight-list">
       ${dayHighlights(selectedDay).map(i => `<div class="highlight-item">
-        ${i.img ? `<img src="${i.img}" alt="" loading="lazy" />` : `<span class="highlight-icon" aria-hidden="true">${i.icon}</span>`}
+        ${i.img ? `<img src="${i.img}" alt="" loading="lazy" />` : `<span class="highlight-icon" aria-hidden="true">${iconSvg(i.icon)}</span>`}
         <div><strong>${i.title}</strong><span>${i.desc}</span>${isStore() ? `<span> · ${money(i.price)}</span>` : ""}</div>
         ${isStore() ? `<span data-cart-control="${i.id}"></span>` : `<button class="chip" data-highlight-service="${i.title}">Quero este</button>`}
       </div>`).join("")}
@@ -1114,10 +1038,6 @@ function updateStatus(){
   $("#heroBadgeText").textContent = open
     ? `${placeStatus} · ${n.badgeSuffix}`
     : `${placeStatus} · ${nextOpeningText(now)}`;
-  const mockBadge = $("#mockBadge");
-  mockBadge.classList.toggle("is-open", open);
-  mockBadge.classList.toggle("is-closed", !open);
-  $("#mockBadgeText").textContent = placeStatus;
   const range = n.hours[now.getDay()];
   $("#hoursText").textContent = range ? `Hoje: ${formatRange(range)}` : "Hoje: fechado";
 }
@@ -1134,210 +1054,23 @@ function updateNextSlot(){
   $("#nextSlot").textContent = next ? `Hoje · ${formatHour(next)}` : "Amanhã · veja a agenda";
 }
 
-// ============================================================
-// QUIZ DE RECOMENDAÇÃO
-// ============================================================
-const QUIZ_QUESTIONS = [
-  { q:"Para quem é?", options:[["Para mim","self"],["Para presentear","gift"],["Para compartilhar","share"]] },
-  { q:"Qual estilo combina mais?", options:[["Clássico","classic"],["Moderno","modern"],["Surpreenda-me","surprise"]] }
-];
-function renderQuiz(){
-  const box = $("#quizBox");
-  if(quizState.step < QUIZ_QUESTIONS.length){
-    const question = QUIZ_QUESTIONS[quizState.step];
-    box.innerHTML = `
-      <div class="quiz-top"><span>Pergunta ${quizState.step + 1} de 2</span><div class="quiz-bar"><i style="width:${(quizState.step + 1) * 50}%"></i></div></div>
-      <h2>${question.q}</h2>
-      <div class="quiz-options">${question.options.map(([label, value]) => `<button data-quiz-answer="${value}">${label}</button>`).join("")}</div>`;
-    return;
-  }
-  const recommendations = niche().items
-    .map(i => ({ item:i, score:(i.for === quizState.answers[0] ? 2 : 0) + (i.style === quizState.answers[1] ? 1 : 0) }))
-    .sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.item);
-  box.innerHTML = `
-    <div class="quiz-top"><span>Sua recomendação</span><div class="quiz-bar"><i style="width:100%"></i></div></div>
-    <h2>Separamos estas opções para você</h2>
-    <div class="quiz-recs">${recommendations.map(i => `<div class="quiz-rec">
-      ${i.img ? `<img src="${i.img}" alt="" loading="lazy" />` : `<span class="highlight-icon" aria-hidden="true">${i.icon}</span>`}
-      <div><strong>${i.title}</strong><span>${i.desc}</span>${isStore() ? `<strong> ${money(i.price)}</strong>` : ""}</div>
-      ${isStore() ? `<span data-cart-control="${i.id}"></span>` : `<button class="chip" data-quiz-service="${i.title}">Quero este</button>`}
-    </div>`).join("")}</div>
-    <button class="clear-btn" id="quizRedo" type="button">Refazer o quiz</button>`;
-  drawCartControls();
-}
-$("#quizBox").addEventListener("click", (e) => {
-  const answer = e.target.closest("[data-quiz-answer]");
-  if(answer){
-    quizState.answers.push(answer.dataset.quizAnswer);
-    quizState.step++;
-    if(quizState.step >= QUIZ_QUESTIONS.length) trackEvent("quiz_complete", { answers: quizState.answers.join(",") });
-    renderQuiz();
-    return;
-  }
-  const service = e.target.closest("[data-quiz-service]");
-  if(service){
-    selectService(service.dataset.quizService);
-    $("#agendamento").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
-    return;
-  }
-  if(e.target.id === "quizRedo"){ quizState = { step:0, answers:[] }; renderQuiz(); }
-});
-
-// ============================================================
-// SIMULADOR DE ORÇAMENTO
-// ============================================================
-function renderQuoteControls(){
-  const q = niche().quote;
-  $("#quoteQtyLabel").textContent = `Quantidade de ${q.unit}`;
-  $("#quoteQty").textContent = quoteQty;
-  $("#quoteLevels").innerHTML = [["Essencial",1],["Completo",1.35],["Premium",1.8]]
-    .map(([label, value], i) => `<label><input type="radio" name="quoteLevel" value="${value}" ${i === 0 ? "checked" : ""} /><span>${label}</span></label>`).join("");
-  $("#quoteExtras").innerHTML = q.extras.map(([label, price]) =>
-    `<label class="extra-row"><input type="checkbox" data-extra-price="${price}" data-extra-label="${label}" /> ${label} <em>+ ${money(price)}</em></label>`).join("");
-  renderQuote();
-}
-function renderQuote(){
-  const q = niche().quote;
-  $("#quoteQty").textContent = quoteQty;
-  const levelInput = document.querySelector("input[name=quoteLevel]:checked");
-  const level = Number(levelInput?.value || 1);
-  const levelName = levelInput?.closest("label")?.textContent.trim() || "Essencial";
-  const extras = $$("[data-extra-price]:checked");
-  const extrasTotal = extras.reduce((sum, el) => sum + Number(el.dataset.extraPrice), 0);
-  const total = Math.round(q.base * quoteQty * level + extrasTotal);
-  tweenMoney($("#quoteTotal"), total);
-  const extrasText = extras.map(el => el.dataset.extraLabel);
-  $("#quoteSend").href = waLink(
-    `Olá! Quero um orçamento (${niche().brand}):\n• ${quoteQty} ${q.unit}\n• Nível: ${levelName}` +
-    `${extrasText.length ? `\n• Extras: ${extrasText.join(", ")}` : ""}\n\nTotal estimado: ${money(total)}`
-  );
-}
-$("#quoteCard").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-q]");
-  if(!btn) return;
-  quoteQty = Math.min(100, Math.max(1, quoteQty + Number(btn.dataset.q)));
-  renderQuote();
-});
-$("#quoteCard").addEventListener("change", renderQuote);
-
-// ============================================================
-// MONTADOR DE AGENDAMENTO + WHATSAPP
-// ============================================================
+// Links gerais de WhatsApp
 function updateWhatsappLinks(){
   const msg = isStore()
     ? `Olá! Vi a página de ${niche().brand} e quero fazer um pedido. Pode me ajudar?`
     : `Olá! Vi a página de ${niche().brand} e quero agendar um atendimento. Pode me passar os horários disponíveis?`;
   $$(".whatsapp-link").forEach(a => a.href = waLink(msg));
 }
-function builderSelection(group){
-  return document.querySelector(`[data-group="${group}"] .chip.active`)?.dataset.value || "";
-}
-function updateBuilderMessage(){
-  const msg = `Olá! Vi a página de ${niche().brand} e quero atendimento para: ${selectedService}` +
-    `${selectedProfessional ? `, com ${selectedProfessional}` : ""}. ` +
-    `Preciso ${builderSelection("urgency")} e prefiro no período da ${builderSelection("period")}. ` +
-    `Quais horários vocês têm disponíveis?`;
-  $("#messagePreview").textContent = msg;
-  $("#builderWhatsapp").href = waLink(msg);
-}
-$$("[data-group] .chip").forEach(chip => chip.addEventListener("click", () => {
-  chip.closest("[data-group]").querySelectorAll(".chip").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
-  chip.classList.add("active");
-  chip.setAttribute("aria-pressed", "true");
-  updateBuilderMessage();
-}));
 
-// ============================================================
-// ANTES E DEPOIS
-// ============================================================
-$("#beforeAfterRange").addEventListener("input", (e) => {
-  $("#beforeAfter").style.setProperty("--pos", `${e.target.value}%`);
-});
-
-// ============================================================
-// GALERIA + LIGHTBOX
-// ============================================================
-$("#galleryGrid").innerHTML = GALLERY.map(([cat, label, src], i) => `
-  <button class="gallery-item" data-category="${cat}" data-gallery-index="${i}" aria-label="Ampliar foto: ${label}">
-    <img src="${src}" alt="${label} (foto ilustrativa)" loading="lazy" />
-    <span class="gallery-caption">${label}</span>
-  </button>`).join("");
-$$("#galleryFilters .chip").forEach(chip => chip.addEventListener("click", () => {
-  $$("#galleryFilters .chip").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
-  chip.classList.add("active");
-  chip.setAttribute("aria-pressed", "true");
-  const filter = chip.dataset.filter;
-  $$(".gallery-item").forEach(itemEl => itemEl.classList.toggle("hidden", filter !== "todos" && itemEl.dataset.category !== filter));
-}));
-
-let lightboxItems = [];
-let lightboxIndex = 0;
-let lightboxReturnFocus = null;
-function openLightbox(items, index){
-  if(!items.length) return;
-  lightboxItems = items;
-  lightboxIndex = Math.min(items.length - 1, Math.max(0, index));
-  lightboxReturnFocus = document.activeElement;
-  showLightbox();
-  $("#lightbox").hidden = false;
-  document.body.classList.add("lock");
-  $("#lightboxClose").focus();
-}
-function showLightbox(){
-  const current = lightboxItems[lightboxIndex];
-  if(!current) return;
-  $("#lightboxImage").style.visibility = "";
-  $("#lightboxImage").src = current.src;
-  $("#lightboxImage").alt = current.label;
-  $("#lightboxCaption").textContent = current.label;
-}
-function closeLightbox(){
-  if($("#lightbox").hidden) return;
-  $("#lightbox").hidden = true;
-  if(!document.body.classList.contains("cart-open")) document.body.classList.remove("lock");
-  if(lightboxReturnFocus?.focus) lightboxReturnFocus.focus();
-}
-function moveLightbox(step){
-  if(!lightboxItems.length) return;
-  lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
-  showLightbox();
-}
-document.addEventListener("click", (e) => {
-  const gallery = e.target.closest("[data-gallery-index]");
-  if(gallery){
-    const visible = $$(".gallery-item:not(.hidden)").map(el => {
-      const data = GALLERY[Number(el.dataset.galleryIndex)];
-      return { src:data[2].replace("w=900", "w=1400"), label:`${data[1]} · foto ilustrativa` };
-    });
-    const currentData = GALLERY[Number(gallery.dataset.galleryIndex)];
-    openLightbox(visible, visible.findIndex(v => v.label.startsWith(currentData[1])));
-    return;
-  }
-  const catalogPhoto = e.target.closest("[data-lightbox-id]");
-  if(catalogPhoto && isStore()){
-    const items = niche().items.filter(i => i.img && (catalogCategory === "Todos" || i.cat === catalogCategory));
-    openLightbox(
-      items.map(i => ({ src:i.img.replace(/w=\d+/, "w=1400"), label:`${i.title} · ${money(i.price)}` })),
-      items.findIndex(i => i.id === catalogPhoto.dataset.lightboxId)
-    );
-  }
-});
 document.addEventListener("keydown", (e) => {
-  if((e.key === "Enter" || e.key === " ") && e.target.matches?.("[data-lightbox-id]")){
-    e.preventDefault();
-    e.target.click();
-  }
   if(e.key === "Escape"){
     closeDetail();
-    closeLightbox();
     setDrawer(false);
     toggleStudio(false);
-    closeExplore(true);
     if($("#nav").classList.contains("open")) setMenu(false, true);
   }
   if(e.key === "Tab"){
-    const trap = !$("#lightbox").hidden ? $("#lightbox")
-      : !$("#detailModal").hidden ? $("#detailModal")
+    const trap = !$("#detailModal").hidden ? $("#detailModal")
       : document.body.classList.contains("cart-open") ? $("#drawer") : null;
     if(trap){
       const focusables = $$("button, a[href], input, select, textarea, [tabindex]", trap)
@@ -1349,53 +1082,7 @@ document.addEventListener("keydown", (e) => {
       }
     }
   }
-  if(!$("#lightbox").hidden){
-    if(e.key === "ArrowLeft") moveLightbox(-1);
-    if(e.key === "ArrowRight") moveLightbox(1);
-  }
 });
-$("#lightboxClose").addEventListener("click", closeLightbox);
-$("#lightboxPrev").addEventListener("click", () => moveLightbox(-1));
-$("#lightboxNext").addEventListener("click", () => moveLightbox(1));
-$("#lightbox").addEventListener("click", (e) => { if(e.target.id === "lightbox") closeLightbox(); });
-let touchStartX = 0;
-$("#lightbox").addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive:true });
-$("#lightbox").addEventListener("touchend", (e) => {
-  const delta = e.changedTouches[0].clientX - touchStartX;
-  if(Math.abs(delta) > 50) moveLightbox(delta > 0 ? -1 : 1);
-}, { passive:true });
-
-// ============================================================
-// DEPOIMENTOS ILUSTRATIVOS
-// ============================================================
-function renderTestimonial(){
-  const [text, name, role] = TESTIMONIALS[testimonialIndex];
-  $("#testimonialText").textContent = `“${text}”`;
-  $("#testimonialName").textContent = name;
-  $("#testimonialRole").textContent = role;
-  $("#testimonialDots").innerHTML = TESTIMONIALS.map((_, i) =>
-    `<button class="dot ${i === testimonialIndex ? "active" : ""}" data-index="${i}" aria-label="Depoimento ilustrativo ${i + 1}"></button>`).join("");
-  $$("#testimonialDots .dot").forEach(dot => dot.addEventListener("click", () => {
-    testimonialIndex = Number(dot.dataset.index);
-    renderTestimonial();
-    restartTestimonials();
-  }));
-}
-function moveTestimonial(step){
-  testimonialIndex = (testimonialIndex + step + TESTIMONIALS.length) % TESTIMONIALS.length;
-  renderTestimonial();
-}
-function restartTestimonials(){
-  clearInterval(testimonialTimer);
-  if(reducedMotion()) return;
-  testimonialTimer = setInterval(() => { if(!document.hidden) moveTestimonial(1); }, 5500);
-}
-$("#depoimentos").addEventListener("pointerenter", () => clearInterval(testimonialTimer));
-$("#depoimentos").addEventListener("pointerleave", restartTestimonials);
-$("#depoimentos").addEventListener("focusin", () => clearInterval(testimonialTimer));
-$("#depoimentos").addEventListener("focusout", restartTestimonials);
-$("#prevTestimonial").addEventListener("click", () => { moveTestimonial(-1); restartTestimonials(); });
-$("#nextTestimonial").addEventListener("click", () => { moveTestimonial(1); restartTestimonials(); });
 
 // ============================================================
 // RESERVA / AGENDAMENTO APRIMORADO
@@ -1596,7 +1283,6 @@ function setMenu(open, returnFocus = false){
     setTimeout(() => { if(!nav.classList.contains("open")) scrim.hidden = true; }, 260);
   }
   if(!open){
-    closeExplore(false);
     if(returnFocus && wasOpen) $("#menuBtn").focus({ preventScroll:true });
   }
 }
@@ -1639,66 +1325,6 @@ function syncMenuMode(){
 if(menuMq.addEventListener) menuMq.addEventListener("change", syncMenuMode);
 else if(menuMq.addListener) menuMq.addListener(syncMenuMode);
 
-// Dropdown "Explorar" (Hoje, Quiz, Orçamento, Pagamento).
-// Desktop: abre/fecha por clique e teclado, ESC e clique fora fecham.
-// Tablet/celular (<=1040px): itens sempre listados no menu suspenso,
-// agrupados; o botão vira só rótulo do grupo e fica desabilitado.
-function closeExplore(returnFocus){
-  const dropdown = $("#exploreDropdown");
-  if(!dropdown || !dropdown.classList.contains("open")) return;
-  dropdown.classList.remove("open");
-  $("#exploreBtn").setAttribute("aria-expanded", "false");
-  if(returnFocus) $("#exploreBtn").focus();
-}
-function openExplore(focusIndex){
-  const dropdown = $("#exploreDropdown");
-  dropdown.classList.add("open");
-  $("#exploreBtn").setAttribute("aria-expanded", "true");
-  if(typeof focusIndex === "number"){
-    const links = $$("#exploreMenu a");
-    links[(focusIndex + links.length) % links.length]?.focus();
-  }
-}
-const exploreMq = window.matchMedia("(max-width: 1040px)");
-function syncExploreMode(){
-  const btn = $("#exploreBtn");
-  btn.disabled = exploreMq.matches;
-  if(exploreMq.matches){
-    $("#exploreDropdown").classList.remove("open");
-    btn.setAttribute("aria-expanded", "true");
-    btn.removeAttribute("aria-haspopup");
-  } else {
-    btn.setAttribute("aria-expanded", String($("#exploreDropdown").classList.contains("open")));
-    btn.setAttribute("aria-haspopup", "true");
-  }
-}
-syncExploreMode();
-if(exploreMq.addEventListener) exploreMq.addEventListener("change", syncExploreMode);
-else if(exploreMq.addListener) exploreMq.addListener(syncExploreMode);
-$("#exploreBtn").addEventListener("click", () => {
-  if($("#exploreDropdown").classList.contains("open")) closeExplore(false);
-  else openExplore();
-});
-$("#exploreBtn").addEventListener("keydown", (e) => {
-  if(e.key === "ArrowDown"){ e.preventDefault(); openExplore(0); }
-  if(e.key === "ArrowUp"){ e.preventDefault(); openExplore(-1); }
-});
-$("#exploreMenu").addEventListener("keydown", (e) => {
-  const links = $$("#exploreMenu a");
-  const index = links.indexOf(document.activeElement);
-  if(index < 0) return;
-  if(e.key === "ArrowDown"){ e.preventDefault(); links[(index + 1) % links.length].focus(); }
-  if(e.key === "ArrowUp"){ e.preventDefault(); links[(index - 1 + links.length) % links.length].focus(); }
-  if(e.key === "Home"){ e.preventDefault(); links[0].focus(); }
-  if(e.key === "End"){ e.preventDefault(); links[links.length - 1].focus(); }
-});
-document.addEventListener("click", (e) => {
-  if(!e.target.closest("#exploreDropdown")) closeExplore(false);
-});
-$("#exploreDropdown").addEventListener("focusout", (e) => {
-  if(!e.currentTarget.contains(e.relatedTarget)) closeExplore(false);
-});
-
 window.addEventListener("scroll", () => {
   const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   $("#progressBar").style.transform = `scaleX(${Math.min(1, scrollY / max)})`;
@@ -1714,33 +1340,16 @@ document.addEventListener("load", (e) => {
   if(e.target.tagName === "IMG") e.target.style.visibility = "";
 }, true);
 
-// Reveal ao rolar + contadores ilustrativos.
+// Reveal ao rolar.
 const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if(!entry.isIntersecting) return;
     entry.target.classList.add("visible");
-    entry.target.querySelectorAll(".counter").forEach(counter => {
-      if(counter.dataset.done) return;
-      counter.dataset.done = "1";
-      const target = Number(counter.dataset.target);
-      if(reducedMotion()){ counter.textContent = target.toLocaleString("pt-BR"); return; }
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - start) / 1400);
-        counter.textContent = Math.round(target * p).toLocaleString("pt-BR");
-        if(p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
     observer.unobserve(entry.target);
   });
 }, { threshold:.14 }) : null;
-if(observer){
-  $$(".reveal").forEach(el => observer.observe(el));
-} else {
-  $$(".reveal").forEach(el => el.classList.add("visible"));
-  $$(".counter").forEach(counter => { counter.textContent = Number(counter.dataset.target).toLocaleString("pt-BR"); });
-}
+if(observer) $$(".reveal").forEach(el => observer.observe(el));
+else $$(".reveal").forEach(el => el.classList.add("visible"));
 
 // Tilt leve em cards: SOMENTE desktop com hover e ponteiro fino.
 // Botões usam hover padrão de cor/sombra, sem seguir o cursor.
@@ -1762,10 +1371,8 @@ if(finePointer() && !reducedMotion()){
 
 
 // ============================================================
-// PACOTE: cases clicáveis, convênios/pagamento, checklist,
-// compartilhar/QR e abertura já no nicho (?nicho=advocacia).
+// Abertura já no nicho (?nicho=advocacia) e sincronização da URL.
 // ============================================================
-let checklistChecked = new Set();
 const normalizeText = (v) => (v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
 // Abertura já no nicho do prospect: ?nicho=advocacia, ?nicho=clínica,
@@ -1781,18 +1388,6 @@ function initialNicheFromUrl(){
   };
   return aliases[raw] && NICHES[aliases[raw]] ? aliases[raw] : "medicina";
 }
-// URL da demo já no nicho atual, preservando UTMs de origem do lead.
-function demoUrl(){
-  try {
-    const url = new URL(location.href);
-    if(url.protocol === "file:") throw new Error("file");
-    url.searchParams.set("nicho", currentNiche);
-    url.hash = "";
-    return url.toString();
-  } catch {
-    return `${CONFIG.siteUrl}?nicho=${currentNiche}`;
-  }
-}
 function syncNicheParam(){
   try {
     const url = new URL(location.href);
@@ -1804,227 +1399,8 @@ function syncNicheParam(){
   } catch { /* arquivo local: sem sincronizar URL */ }
 }
 
-// ----- Cases ilustrativos clicáveis, por nicho -----
-const CASES = {
-  medicina: [
-    ["Avaliação estética","Pele sem viço e manchas","Paciente chegou insegura com manchas e textura da pele.","Avaliação completa, protocolo em etapas e retorno de acompanhamento.","Pele mais uniforme e rotina de cuidados simples, sem promessa de resultado igual para todos."],
-    ["Harmonização natural","Medo de ficar artificial","Queria melhorar o contorno sem mudar a identidade do rosto.","Planejamento conservador, aplicação em duas sessões e revisão.","Resultado discreto, com traços preservados e retorno programado."],
-    ["Check-up preventivo","Exames atrasados há anos","Rotina corrida e nenhum acompanhamento recente.","Consulta completa, solicitação de exames e leitura comentada.","Plano de prevenção claro e próximo retorno agendado."]
-  ],
-  advocacia: [
-    ["Família e sucessões","Inventário parado","Herança travada por falta de documentos e acordo entre herdeiros.","Organização documental, mediação e condução do inventário.","Acordo fechado e partilha registrada, sem promessa de prazo igual para todos os casos."],
-    ["Direito trabalhista","Verbas rescisórias","Desligamento sem pagamento completo das verbas.","Análise de documentos, cálculo e negociação com a empresa.","Acordo homologado com valores e prazos claros antes da assinatura."],
-    ["Previdenciário","Benefício negado","Pedido de benefício negado sem explicação clara.","Revisão do indeferimento, novos documentos e recurso.","Benefício reavaliado com acompanhamento em cada etapa."]
-  ],
-  odontologia: [
-    ["Lentes e facetas","Sorriso escondido nas fotos","Vergonha de sorrir por manchas e formato dos dentes.","Planejamento digital do sorriso e prova antes do definitivo.","Sorriso natural, com manutenção orientada e revisão incluída."],
-    ["Implantes","Dificuldade para mastigar","Perda de dentes e prótese desconfortável.","Planejamento cirúrgico, implantes e coroa sob medida.","Mastigação recuperada e orçamento fechado desde o início."],
-    ["Ortodontia invisível","Alinhar sem aparelho metálico","Rotina com reuniões e fotos, sem querer aparelho aparente.","Alinhadores transparentes com trocas programadas.","Alinhamento progressivo com revisões curtas e previsíveis."]
-  ],
-  clinica: [
-    ["Saúde integrada","Vários sintomas, nenhum acompanhamento","Cansaço, exames atrasados e consultas espalhadas.","Equipe integrada, exames no local e plano único de cuidado.","Rotina de acompanhamento simples, com resultados pelo celular."],
-    ["Cardiologia preventiva","Histórico familiar","Preocupação com coração e pressão sem acompanhamento.","Avaliação cardiológica, exames e metas de prevenção.","Plano preventivo claro e retorno agendado."],
-    ["Psicologia","Ansiedade na rotina","Dificuldade para dormir e concentrar no trabalho.","Terapia individual com objetivos combinados em sessão.","Estratégias práticas para a rotina, sem promessa de cura."]
-  ],
-  studio: [
-    ["Projeto residencial","Apartamento sem identidade","Ambientes frios e pouco aproveitamento de espaço.","Layout novo, imagens 3D e lista de compras detalhada.","Casa funcional e com a cara dos moradores, dentro do orçamento combinado."],
-    ["Projeto comercial","Loja que não vendia","Vitrine confusa e circulação ruim para clientes.","Novo layout, iluminação e identidade aplicada ao espaço.","Loja mais clara para o cliente e operação mais simples para a equipe."],
-    ["Reforma planejada","Medo de estourar o orçamento","Reforma adiada por medo de prazo e custo.","Projeto executivo, orçamento detalhado e acompanhamento de obra.","Obra com etapas e custos acompanhados desde o início."]
-  ],
-  restaurante: [
-    ["Delivery","Pedido pelo telefone demorava","Clientes desistiam esperando atendimento.","Cardápio digital com pedido pronto no WhatsApp.","Pedido chega formatado, com total e endereço, sem retrabalho."],
-    ["Reserva de mesa","Sexta-feira lotada sem organização","Reservas anotadas em papel e mesas duplicadas.","Reserva pelo site com horário e número de pessoas.","Salão organizado e confirmação rápida no WhatsApp."],
-    ["Kits para eventos","Encomenda grande sem padrão","Pedidos de evento chegavam incompletos.","Simulador por pessoa e checklist de informações do pedido.","Encomenda completa, com prazo e pagamento combinados antes."]
-  ],
-  loja: [
-    ["Kits para presente","Cliente sem saber o que escolher","Muitas opções e dúvida na hora de presentear.","Quiz de recomendação e kits prontos com cartão personalizado.","Escolha guiada e pedido pronto no WhatsApp."],
-    ["Vitrine online","Vendas só pelo Instagram","Produtos perdidos no feed e preço perguntado no direct.","Vitrine com carrinho, preços e envio calculado no atendimento.","Pedido organizado, com total e mensagem de presente."],
-    ["Recompra","Cliente esquecia de voltar","Produto acabava e a recompra não acontecia.","Link direto e QR Code na embalagem para pedir de novo.","Recompra em poucos toques, sem procurar o perfil."]
-  ]
-};
-function renderCases(){
-  const cases = CASES[currentNiche] || CASES.medicina;
-  $("#casesTitle").textContent = isStore() ? "Quem já vende com a página, recomenda*" : "Resultados de quem já passou por aqui*";
-  $("#casesGrid").innerHTML = cases.map(([tag, title, problem], i) => `
-    <button class="case-card" data-case="${i}" aria-haspopup="dialog">
-      <span class="case-visual" aria-hidden="true">${niche().icon}</span>
-      <span class="case-body">
-        <span class="case-tag">${tag} · ilustrativo</span>
-        <h3>${title}</h3>
-        <p>${problem}</p>
-        <strong>Ver o case →</strong>
-      </span>
-    </button>`).join("");
-  $$("[data-case]").forEach(card => card.addEventListener("click", () => openCaseDetail(Number(card.dataset.case))));
-}
-function openCaseDetail(index){
-  const found = (CASES[currentNiche] || [])[index];
-  if(!found) return;
-  const [tag, title, problem, solution, result] = found;
-  trackEvent("case_view", { case_title: title });
-  openDetail(`
-    <span class="eyebrow">${tag} · case ilustrativo</span>
-    <h2 id="detailTitle">${title}</h2>
-    <h3>O problema</h3><p>${problem}</p>
-    <h3>A solução</h3><p>${solution}</p>
-    <h3>O resultado</h3><p>${result}</p>
-    <div class="detail-actions">
-      <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="${waLink(`Olá! Vi o case "${title}" na página de ${niche().brand} e quero saber se algo parecido serve para mim.`)}">Quero algo parecido</a>
-    </div>
-    <p class="illustrative-note">* Case ilustrativo desta demonstração, sem promessa de resultado igual. No site do cliente, entram apenas casos reais e autorizados.</p>`);
-}
-
-// ----- Convênios e pagamento, adaptado por nicho -----
-const HEALTH_NICHES = ["medicina", "odontologia", "clinica"];
-const PAYMENT = {
-  medicina: { title:"Convênios e formas de pagamento", text:"Confira se o seu convênio de exemplo é aceito e veja as formas de pagamento.", convenios:["Convênio Exemplo A","Convênio Exemplo B","Plano Saúde Exemplo","ExemploCare"], methods:[["💳","Cartão de crédito","Parcelamento de exemplo em até 6x, conforme o tratamento."],["⚡","Pix","Pagamento à vista com confirmação imediata."],["🏥","Convênio","Atendimento por convênios parceiros de exemplo, com autorização prévia."]], installment:"Exemplo: avaliação em até 3x e protocolos em até 6x no cartão. Condições ilustrativas." },
-  odontologia: { title:"Convênios e formas de pagamento", text:"Confira se o seu convênio odontológico de exemplo é aceito e veja o parcelamento.", convenios:["Odonto Exemplo","Convênio Exemplo A","Dental Exemplo","Plano Sorriso Exemplo"], methods:[["💳","Cartão de crédito","Tratamentos parcelados de exemplo em até 10x."],["⚡","Pix","Condição à vista confirmada no orçamento."],["🦷","Convênio odontológico","Convênios de exemplo com autorização prévia do tratamento."]], installment:"Exemplo: clareamento em até 6x e reabilitação em até 10x. Condições ilustrativas." },
-  clinica: { title:"Convênios e formas de pagamento", text:"Busque o convênio de exemplo e veja como pagar consultas e exames.", convenios:["Convênio Exemplo A","Convênio Exemplo B","Plano Saúde Exemplo","ExemploCare","Clínica Parceira Exemplo"], methods:[["💳","Cartão e débito","Consultas e exames no cartão, com parcelamento de exemplo."],["⚡","Pix","Pagamento rápido na recepção ou pelo link."],["🏥","Convênio","Várias especialidades por convênios de exemplo, com carteirinha."]], installment:"Exemplo: planos de cuidado mensais no cartão. Condições ilustrativas." },
-  advocacia: { title:"Formas de pagamento e consulta inicial", text:"Honorários claros antes de assinar, sem surpresa no caminho.", convenios:[], methods:[["🤝","Consulta inicial","Primeira conversa com valor fechado e análise honesta do caso."],["💳","Cartão de crédito","Honorários parcelados de exemplo, combinados em contrato."],["⚡","Pix e transferência","Pagamento por etapa, conforme o andamento do caso."]], installment:"Exemplo: consulta inicial à vista e atuação parcelada por etapa. Condições ilustrativas, sempre em contrato." },
-  studio: { title:"Formas de pagamento do projeto", text:"Investimento por etapa, com orçamento transparente desde o estudo preliminar.", convenios:[], methods:[["✏️","Estudo preliminar","Primeira etapa com valor fechado e sem compromisso de continuar."],["💳","Cartão de crédito","Projeto parcelado de exemplo por etapa entregue."],["⚡","Pix e transferência","Entrada e parcelas combinadas em contrato."]], installment:"Exemplo: entrada + parcelas por etapa (estudo, projeto, executivo). Condições ilustrativas." },
-  restaurante: { title:"Formas de pagamento", text:"Pague do jeito mais fácil: no Pix, no cartão ou na entrega/retirada.", convenios:[], methods:[["⚡","Pix","Chave enviada na confirmação do pedido no WhatsApp."],["💳","Cartão","Crédito e débito na entrega ou na retirada."],["🛵","Na entrega","Pague ao receber, conforme a área de entrega de exemplo."]], installment:"Sem taxa escondida: total do pedido confirmado antes do preparo. Condições ilustrativas." },
-  loja: { title:"Formas de pagamento", text:"Pix, cartão ou pagamento na retirada, com frete confirmado antes do envio.", convenios:[], methods:[["⚡","Pix","Confirmação rápida e prioridade na produção do pedido."],["💳","Cartão de crédito","Parcelamento de exemplo em até 3x nos kits."],["🎁","Na retirada","Pague ao retirar, se preferir buscar na loja."]], installment:"Exemplo: kits em até 3x no cartão. Frete e prazo confirmados no WhatsApp. Condições ilustrativas." }
-};
-function renderPayment(){
-  const p = PAYMENT[currentNiche] || PAYMENT.medicina;
-  const health = HEALTH_NICHES.includes(currentNiche);
-  $("#paymentTitle").textContent = p.title;
-  $("#paymentText").textContent = p.text;
-  $("#convenioSearchWrap").hidden = !health;
-  if(health){
-    $("#convenioSearch").value = "";
-    $("#convenioResult").textContent = "Digite ou toque em um convênio de exemplo para testar a busca.";
-    $("#convenioResult").className = "convenio-result";
-    $("#convenioList").innerHTML = p.convenios.map(c =>
-      `<button class="chip" data-convenio="${c}">${c}*</button>`).join("");
-    $$("[data-convenio]").forEach(chip => chip.addEventListener("click", () => {
-      $("#convenioSearch").value = chip.dataset.convenio;
-      searchConvenio();
-    }));
-  }
-  $("#paymentMethods").innerHTML = p.methods.map(([icon, title, text]) => `
-    <div class="payment-method"><span class="pm-icon" aria-hidden="true">${icon}</span><h3>${title}</h3><p>${text}</p></div>`).join("");
-  $("#paymentInstallment").textContent = p.installment;
-}
-function searchConvenio(){
-  const p = PAYMENT[currentNiche];
-  const query = normalizeText($("#convenioSearch").value);
-  const result = $("#convenioResult");
-  if(!query){ result.textContent = "Digite ou toque em um convênio de exemplo para testar a busca."; result.className = "convenio-result"; return; }
-  const found = (p.convenios || []).find(c => normalizeText(c).includes(query) || query.includes(normalizeText(c)));
-  trackEvent("convenio_search", { found: Boolean(found) });
-  if(found){
-    result.textContent = `✓ ${found}* está na lista ilustrativa de exemplo. No site real, a equipe confirma cobertura e autorização pelo WhatsApp.`;
-    result.className = "convenio-result ok";
-  } else {
-    result.textContent = "Não encontramos esse nome na lista ilustrativa. Chame no WhatsApp para confirmar: no site real, a lista é a de convênios verdadeiros do cliente.";
-    result.className = "convenio-result";
-  }
-}
-$("#convenioSearch").addEventListener("input", searchConvenio);
-
-// ----- Checklist de preparo / documentos, por nicho -----
-const CHECKLISTS = {
-  medicina: ["O que trazer na primeira consulta","Marque o que você já separou e envie o resumo para a equipe.",[["Documento com foto","Para cadastro na recepção"],["Carteirinha do convênio","Se for usar convênio"],["Exames recentes","Laboratoriais ou de imagem, se tiver"],["Lista de medicamentos em uso","Nome e dose, se souber"],["Sem maquiagem","Para avaliação facial, quando orientado"]]],
-  odontologia: ["O que trazer na avaliação","Marque o que você já separou e envie o resumo para a equipe.",[["Documento com foto","Para cadastro na recepção"],["Carteirinha do convênio","Se for usar convênio odontológico"],["Radiografias recentes","Se tiver, traga ou envie a foto"],["Lista de alergias e medicamentos","Importante para o planejamento"],["Chegar 10 minutos antes","Para cadastro sem pressa"]]],
-  clinica: ["O que trazer na consulta","Marque o que você já separou e envie o resumo para a equipe.",[["Documento com foto","Para cadastro na recepção"],["Carteirinha do convênio","Se for usar convênio"],["Exames recentes","Resultados anteriores ajudam a equipe"],["Lista de medicamentos em uso","Nome e dose, se souber"],["Jejum, se orientado","Somente quando a equipe pedir para exame"]]],
-  advocacia: ["Documentos para a primeira conversa","Separe o que você já tem. Não tem tudo? Envie mesmo assim: a equipe orienta o restante.",[["Documento com foto e CPF","Para identificação e cadastro"],["Contratos e notificações do caso","Foto legível ou PDF"],["Comprovantes e conversas relevantes","Prints, e-mails e recibos"],["Prazos e datas importantes","Intimações, vencimentos e audiências"],["Resumo do que aconteceu","Em poucas linhas, com datas"]]],
-  studio: ["Para a primeira reunião do projeto","Separe referências e medidas. Isso acelera o estudo preliminar.",[["Fotos do espaço","De vários ângulos, com luz natural"],["Medidas dos ambientes","Mesmo aproximadas, se conseguir"],["Referências que você gosta","Prints e links de inspiração"],["Faixa de investimento","Para projetar dentro da realidade"],["Prazo desejado","Mudança, inauguração ou evento"]]],
-  restaurante: ["Informações para o seu pedido ou reserva","Marque o que já está definido e envie o resumo para a equipe.",[["Itens e quantidades","Monte no cardápio ou liste aqui no resumo"],["Endereço de entrega ou retirada","Com ponto de referência"],["Alergias e restrições","Para a cozinha preparar com segurança"],["Horário desejado","Entrega ou reserva de mesa"],["Forma de pagamento","Pix, cartão ou na entrega"]]],
-  loja: ["Informações para o seu pedido","Marque o que já está definido e envie o resumo para a equipe.",[["Produtos e aromas escolhidos","Monte na vitrine ou liste no resumo"],["CEP de entrega","Para prazo e frete"],["Mensagem do cartão","Se for presente"],["Data em que precisa receber","Para priorizar a produção"],["Forma de pagamento","Pix, cartão ou na retirada"]]]
-};
-function checklistData(){ return CHECKLISTS[currentNiche] || CHECKLISTS.medicina; }
-function renderChecklist(){
-  const [title, text, items] = checklistData();
-  $("#checklistTitle").textContent = title;
-  $("#checklistText").textContent = text;
-  $("#checklistList").innerHTML = items.map(([label, hint], i) => `
-    <li><label class="checklist-item ${checklistChecked.has(i) ? "done" : ""}">
-      <input type="checkbox" data-checklist="${i}" ${checklistChecked.has(i) ? "checked" : ""} />
-      <span><span class="checklist-label">${label}</span><small>${hint}</small></span>
-    </label></li>`).join("");
-  $$("[data-checklist]").forEach(input => input.addEventListener("change", () => {
-    const i = Number(input.dataset.checklist);
-    if(input.checked) checklistChecked.add(i); else checklistChecked.delete(i);
-    trackEvent("checklist_update", { checked: checklistChecked.size, total: items.length });
-    renderChecklist();
-  }));
-  updateChecklistSummary();
-}
-function checklistSummary(){
-  const [, , items] = checklistData();
-  const done = items.filter((_, i) => checklistChecked.has(i)).map(([label]) => `✓ ${label}`);
-  const pending = items.filter((_, i) => !checklistChecked.has(i)).map(([label]) => `• ${label}`);
-  return `Olá! Estou me preparando para falar com ${niche().brand}.\n` +
-    (done.length ? `\nJá separei:\n${done.join("\n")}` : "\nAinda não separei os itens.") +
-    (pending.length ? `\n\nAinda falta:\n${pending.join("\n")}` : "\n\nTudo separado!") +
-    `\n\nPode me orientar nos próximos passos?`;
-}
-function updateChecklistSummary(){
-  const [, , items] = checklistData();
-  const pct = items.length ? Math.round(checklistChecked.size / items.length * 100) : 0;
-  $("#checklistProgressBar").style.width = `${pct}%`;
-  $("#checklistProgressText").textContent = `${checklistChecked.size} de ${items.length} itens separados (${pct}%)`;
-  $("#checklistWhatsapp").href = waLink(checklistSummary());
-}
-$("#checklistCopy").addEventListener("click", () => copyText(checklistSummary(), "Resumo do checklist copiado ✓"));
-
-// ----- Compartilhar e QR Code -----
-// QR gerado pelo serviço público api.qrserver.com (sem chave), apenas
-// com a URL pública da página. Se o serviço falhar, o link copiável
-// continua disponível como fallback. No site final, pode ser trocado
-// por QR gerado no servidor ou imagem fixa do domínio do cliente.
-function qrImageUrl(size = 440){
-  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=12&data=${encodeURIComponent(demoUrl())}`;
-}
-function updateShare(){
-  syncNicheParam();
-  const url = demoUrl();
-  $("#shareLinkText").textContent = url;
-  const img = $("#qrImage");
-  img.style.visibility = "";
-  img.src = qrImageUrl(440);
-  img.alt = `QR Code para abrir a página de ${niche().brand}`;
-}
-$("#shareBtn").addEventListener("click", async () => {
-  const url = demoUrl();
-  const shareData = { title: `${niche().brand} | ${niche().subtitle}`, text: `Conheça a página de ${niche().brand} e fale pelo WhatsApp:`, url };
-  trackEvent("share_click", { method: navigator.share ? "native" : "copy" });
-  if(navigator.share){
-    try { await navigator.share(shareData); return; }
-    catch(err){ if(err && err.name === "AbortError") return; }
-  }
-  copyText(url, "Link copiado ✓ Cole onde quiser compartilhar.");
-});
-$("#copyLinkBtn").addEventListener("click", () => {
-  trackEvent("copy_link");
-  copyText(demoUrl(), "Link copiado ✓");
-});
-$("#downloadQrBtn").addEventListener("click", async () => {
-  trackEvent("qr_download");
-  try {
-    const response = await fetch(qrImageUrl(880));
-    if(!response.ok) throw new Error("qr");
-    const blob = await response.blob();
-    const objectUrl = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = `qr-code-${currentNiche}.png`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-    toast("QR Code baixado ✓");
-  } catch {
-    window.open(qrImageUrl(880), "_blank", "noopener");
-    toast("QR aberto em nova aba: salve a imagem para imprimir.");
-  }
-});
-
 // Inicialização
 $("#addressText").textContent = `${CONFIG.address} · ${CONFIG.city}`;
 $("#year").textContent = new Date().getFullYear();
 renderNiche(initialNicheFromUrl());
-renderTestimonial();
-restartTestimonials();
 setInterval(() => { updateStatus(); updateNextSlot(); }, 60000);
