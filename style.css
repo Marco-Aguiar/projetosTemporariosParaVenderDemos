@@ -46,7 +46,7 @@ p{color:var(--muted)}
 .nav{display:flex;gap:26px;font-weight:600;font-size:.95rem}
 .nav a:hover{color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:10px}
-.icon-btn,.menu-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.icon-btn,.menu-btn{width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;line-height:0;flex:none}
 .menu-btn{display:none}
 
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px}
@@ -953,7 +953,8 @@ html[data-theme="dark"] .badge.is-closed{
 .drawer-icon .line-icon{width:22px;height:22px}
 .detail-title-icon{display:inline-grid;place-items:center;vertical-align:-6px;margin-right:6px;color:var(--accent)}
 .detail-title-icon .line-icon{width:28px;height:28px}
-.icon-btn svg{width:20px;height:20px;display:block}
+.icon-btn svg{width:20px;height:20px;display:block;margin:auto}
+html[data-niche="medicina"] .hero-card>img{object-position:center 18%}
 .catalog-photo{border:0;padding:0;cursor:pointer;font:inherit}
 .studio-btn{gap:8px}
 @media (max-width:768px){.service-icon .line-icon{width:26px;height:26px}}

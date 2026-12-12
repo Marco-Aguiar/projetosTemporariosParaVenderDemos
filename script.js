@@ -84,7 +84,7 @@ const NICHES = {
     place:"Clínica", placeGender:"a", badgeSuffix:"Resposta rápida no WhatsApp",
     title:"Cuidado especializado para você se sentir bem, com confiança.",
     text:"Atendimento humanizado, avaliação individual e um plano claro desde o primeiro contato. Clique, escolha o melhor horário e fale direto com a equipe.",
-    heroImage:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    heroImage:"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&crop=faces&w=1200&q=80",
     aboutImage:"https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80",
     servicesTitle:"Tratamentos e consultas", hours:PROFESSIONAL_HOURS,
     aboutTitle:"Experiência, escuta e um plano feito para o seu momento.",
