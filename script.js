@@ -476,6 +476,8 @@ function applyTypeVisibility(){
   }
   $("#heroSecondary").textContent = store ? "Ver catálogo" : "Montar meu agendamento";
   $("#heroSecondary").setAttribute("href", store ? "#catalogo" : "#agendamento");
+  const navCta = $("#navCta");
+  if(navCta) navCta.textContent = store ? "Pedir no WhatsApp" : "Agendar no WhatsApp";
   $("#bookingEyebrow").textContent = store ? "Reserva / encomenda" : "Agendamento";
   $("#bookingTitle").textContent = store ? "Reserve ou faça sua encomenda" : "Prefere deixar seus dados?";
   $("#formServiceLabel").textContent = store ? "Item ou reserva" : "Serviço";
@@ -1600,6 +1602,7 @@ function setMenu(open, returnFocus = false){
 }
 $("#menuBtn").addEventListener("click", (e) => {
   const open = !$("#nav").classList.contains("open");
+  if(open) toggleStudio(false);
   setMenu(open);
   // Abertura por teclado: foco vai para o primeiro item visível.
   if(open && e.detail === 0){
@@ -1615,7 +1618,21 @@ document.addEventListener("click", (e) => {
     setMenu(false);
   }
 });
-$$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+$$("#nav a").forEach(a => a.addEventListener("click", () => {
+  $$("#nav a").forEach(link => { link.classList.remove("active"); link.removeAttribute("aria-current"); });
+  if(a.id !== "navCta"){ a.classList.add("active"); a.setAttribute("aria-current", "true"); }
+  setMenu(false);
+}));
+// Gaveta mobile: Tab circula dentro do menu enquanto ele está aberto.
+document.addEventListener("keydown", (e) => {
+  if(e.key !== "Tab" || !menuMq.matches || !$("#nav").classList.contains("open")) return;
+  const focusables = [$("#menuBtn"), ...$$("#nav a, #nav button")]
+    .filter(el => el && !el.hidden && !el.disabled && el.offsetParent !== null);
+  if(!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
 function syncMenuMode(){
   if(!menuMq.matches) setMenu(false);
 }
