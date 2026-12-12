@@ -314,10 +314,10 @@ body.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
 }
 
 /* Pacote: equipe, como funciona, mapa leve, detalhe modal, agenda */
-.hero .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.team-photo{border:0;padding:0;cursor:pointer;background:var(--surface-2);aspect-ratio:4/3;overflow:hidden}
-.team-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;max-width:1080px;margin:0 auto}
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;height:100%;min-width:0}
+.team-photo{border:0;padding:0;cursor:pointer;background:var(--surface-2);aspect-ratio:4/3;width:100%;overflow:hidden;flex:none}
+.team-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .45s}
 .team-card:hover .team-photo img{transform:scale(1.05)}
 .team-body{padding:20px;display:flex;flex-direction:column;gap:5px;flex:1}
 .team-role{color:var(--accent);font-weight:900;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
