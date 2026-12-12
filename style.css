@@ -536,7 +536,6 @@ body.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
    cases clicáveis, compartilhar/QR. Mobile leve, sem animação
    pesada; hover de botão continua só cor/sombra.
    ============================================================ */
-.mobile-action-bar{display:none}
 .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .case-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;color:var(--text);padding:0;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s}
 .case-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
@@ -582,20 +581,6 @@ html[data-theme="dark"] .convenio-result.ok{color:#4ade80}
   .share-card{grid-template-columns:1fr}
 }
 @media(max-width:700px){
-  body{padding-bottom:calc(72px + var(--safe-bottom))}
-  .footer{padding-bottom:calc(40px + var(--safe-bottom))}
-  .mobile-action-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-bottom));z-index:74;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
-  .mobile-action-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:14px;font-weight:900;text-align:center}
-  .mobile-action-primary{background:var(--accent);color:#fff}
-  .mobile-action-whatsapp{background:var(--whatsapp);color:#fff}
-  .mobile-action-whatsapp .whatsapp-icon{width:22px;height:22px}
-  /* Não competir com gaveta, modal, lightbox ou barra do carrinho */
-  body.lock .mobile-action-bar,body.cart-open .mobile-action-bar,body.cartbar-visible .mobile-action-bar{display:none}
-  .float-whatsapp{display:none}
-  .studio-btn{left:12px;bottom:calc(92px + var(--safe-bottom));padding:10px 14px;font-size:.82rem;opacity:.94}
-  .studio-panel{left:12px;bottom:calc(142px + var(--safe-bottom));width:min(350px,calc(100vw - 24px))}
-  .cartbar{bottom:calc(20px + var(--safe-bottom))}
-  .toast{bottom:calc(160px + var(--safe-bottom))}
   .cases-grid,.payment-methods{grid-template-columns:1fr}
   .payment-card,.checklist-card,.share-card{padding:24px 20px}
   .checklist-actions .btn,.share-actions .btn{width:100%}
@@ -713,4 +698,192 @@ label.bad select:focus,select[aria-invalid="true"]:focus{box-shadow:0 0 0 4px rg
 }
 @media(prefers-reduced-motion:reduce){
   .nav-dropdown-menu,.nav-dropdown-chevron,.select-wrap::after{transition:none}
+}
+
+/* ============================================================
+   Ajustes mobile + tema escuro (Marco, 12/12/2026)
+   Desktop aprovado preservado. No celular: sem barra fixa
+   Agendar/WhatsApp, sem faixa "demonstração interativa",
+   painel do dia e montador compactos. Tema escuro com
+   contraste corrigido (a cor suave clara da paleta não é
+   mais usada como fundo com texto branco).
+   ============================================================ */
+:root{--accent-text-dark:#5eead4;--accent-soft-dark:#123f3a;color-scheme:light}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121110;--surface:#1e1b19;--surface-2:#2a2521;--text:#f7f1ea;
+  --muted:#c9bcb0;--border:#4a4038;
+}
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .stats strong,
+html[data-theme="dark"] .service-card strong,
+html[data-theme="dark"] .message-preview span,
+html[data-theme="dark"] .catalog-cat,
+html[data-theme="dark"] .team-role,
+html[data-theme="dark"] .case-body strong,
+html[data-theme="dark"] .catalog-details-btn,
+html[data-theme="dark"] .price,
+html[data-theme="dark"] .quote-total strong,
+html[data-theme="dark"] .cart-sum b,
+html[data-theme="dark"] .faq-icon,
+html[data-theme="dark"] .plan-card li::before,
+html[data-theme="dark"] .demo-intro-list li::before,
+html[data-theme="dark"] .nav a:hover,
+html[data-theme="dark"] .nav-dropdown-btn:hover,
+html[data-theme="dark"] .nav-dropdown-menu a:hover,
+html[data-theme="dark"] .nav-dropdown-menu a:focus-visible,
+html[data-theme="dark"] .quiz-options button:hover{color:var(--accent-text-dark)}
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .service-icon,
+html[data-theme="dark"] .check-list li::before,
+html[data-theme="dark"] .plan-tag,
+html[data-theme="dark"] .highlight-icon,
+html[data-theme="dark"] .drawer-icon,
+html[data-theme="dark"] .detail-list li::before,
+html[data-theme="dark"] .mock-badge,
+html[data-theme="dark"] .mock-cards i,
+html[data-theme="dark"] .case-tag{
+  background:var(--accent-soft-dark);color:var(--accent-text-dark);
+  border:1px solid color-mix(in srgb,var(--accent-text-dark) 28%,transparent);
+}
+html[data-theme="dark"] .note-pop{
+  background:var(--accent-soft-dark);color:var(--text);
+  border-left-color:var(--accent-text-dark);
+}
+html[data-theme="dark"] .day-btn.is-today{
+  background:var(--accent-soft-dark);color:var(--text);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-text-dark) 45%,transparent);
+}
+html[data-theme="dark"] .day-btn.is-today small{color:var(--accent-text-dark)}
+html[data-theme="dark"] .demo-intro-card{
+  background:linear-gradient(135deg,var(--accent-soft-dark),var(--surface));
+}
+html[data-theme="dark"] .case-visual{
+  background:linear-gradient(135deg,var(--accent-soft-dark),var(--surface-2));
+}
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .chip.active,
+html[data-theme="dark"] .seg input:checked+span,
+html[data-theme="dark"] .logo-mark,
+html[data-theme="dark"] .marquee,
+html[data-theme="dark"] .step-num,
+html[data-theme="dark"] .experience-badge,
+html[data-theme="dark"] .catalog-tag,
+html[data-theme="dark"] .day-btn em,
+html[data-theme="dark"] .ba-handle,
+html[data-theme="dark"] .mock-logo>i,
+html[data-theme="dark"] .mock-top-cta,
+html[data-theme="dark"] .mock-site b,
+html[data-theme="dark"] .cart-count{background:var(--accent-2)}
+html[data-theme="dark"] .btn-primary:hover,
+html[data-theme="dark"] .add-btn:hover{background:var(--accent)}
+html[data-theme="dark"] .btn-whatsapp,
+html[data-theme="dark"] .float-whatsapp,
+html[data-theme="dark"] .mock-wa{background:#15803d}
+html[data-theme="dark"] .btn-whatsapp:hover,
+html[data-theme="dark"] .float-whatsapp:hover{background:#166534}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:var(--surface-2);color:var(--text)}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#b7a99c;opacity:1}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus{
+  border-color:var(--accent-text-dark);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 38%,transparent);
+}
+html[data-theme="dark"] .field-error,
+html[data-theme="dark"] .day-hours .closed{color:#fca5a5}
+html[data-theme="dark"] .day-hours .open,
+html[data-theme="dark"] .convenio-result.ok{color:#4ade80}
+html[data-theme="dark"] .toggle-wrap em{color:#4ade80}
+html[data-theme="dark"] .mock-ghost{background:var(--surface);color:var(--text)}
+html[data-theme="dark"] .mock-photo{
+  background:linear-gradient(150deg,var(--accent-2) 0%,var(--accent-soft-dark) 78%,var(--surface-2) 130%);
+}
+html[data-theme="dark"] .studio-btn,
+html[data-theme="dark"] .cartbar,
+html[data-theme="dark"] .add-btn,
+html[data-theme="dark"] .qty-control{background:var(--text);color:var(--bg)}
+html[data-theme="dark"] .toast{background:var(--text);color:var(--bg)}
+
+@media(max-width:700px){
+  /* Só "Personalizar a demo" fica fixo: sem barra Agendar/WhatsApp
+     e sem a faixa de demonstração interativa no celular. */
+  body{padding-bottom:0}
+  .demo-intro{display:none}
+  .float-whatsapp,.back-top{display:none}
+  .footer{padding-bottom:calc(104px + var(--safe-bottom))}
+  .studio-btn{
+    left:14px;bottom:calc(14px + var(--safe-bottom));
+    padding:12px 16px;font-size:.88rem;opacity:1;
+    max-width:calc(100vw - 28px);
+  }
+  .studio-panel{
+    left:14px;bottom:calc(72px + var(--safe-bottom));
+    width:min(350px,calc(100vw - 28px));
+    max-height:calc(100dvh - 104px);
+  }
+  .cartbar{display:none}
+  .toast{bottom:calc(78px + var(--safe-bottom))}
+
+  /* Painel do dia: grade compacta 4 + 3, sem rolagem lateral. */
+  #semana .section-head{margin-bottom:24px}
+  .day-panel{gap:14px}
+  .days-list{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;overflow:visible;padding:10px;border-radius:22px;
+  }
+  .day-btn,.day-btn:last-child{
+    min-width:0;min-height:68px;padding:9px 5px;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;text-align:center;border:1px solid var(--border);
+    border-radius:15px;font-size:.84rem;line-height:1.2;
+  }
+  .day-btn>span{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .day-btn em{margin:0;font-size:.62rem;padding:2px 7px}
+  .day-btn small{font-size:.7rem;line-height:1.25;white-space:nowrap}
+  .day-btn.selected{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:none;
+  }
+  .day-btn.selected small{color:#fff}
+  .day-btn.selected em{background:#fff;color:var(--accent-2)}
+  html[data-theme="dark"] .day-btn.selected{background:var(--accent-2)}
+  .day-detail{padding:20px 18px;border-radius:22px}
+  .day-detail h3{font-size:1.4rem;margin-bottom:4px}
+  .day-detail h3 small{color:var(--muted);font-size:.9rem}
+  .day-hours{font-size:.94rem;margin:4px 0 8px}
+  .highlight-item{gap:12px;padding:12px 0;align-items:flex-start}
+  .highlight-item img,.highlight-icon{width:48px;height:48px;border-radius:13px}
+  .highlight-icon{font-size:1.35rem}
+  .highlight-item strong{line-height:1.3}
+  .highlight-item span{font-size:.86rem;line-height:1.45}
+  .highlight-item .chip{
+    flex:none;min-height:42px;padding:8px 12px;font-size:.84rem;
+  }
+  .highlight-item [data-cart-control]{flex:none}
+
+  /* Montador em 10 segundos: compacto e organizado em grade. */
+  #agendamento .section-head{margin-bottom:24px}
+  .builder-card{padding:20px 16px;gap:20px;border-radius:24px}
+  .builder-step h3{font-size:.96rem;margin-bottom:10px}
+  .builder-card .chip-group{display:grid;gap:8px}
+  #serviceChips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .builder-card [data-group]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .builder-card .chip{
+    min-height:46px;padding:9px 8px;border-radius:14px;
+    font-size:.88rem;line-height:1.25;text-align:center;
+  }
+  .message-preview{padding:16px;border-radius:18px}
+  .message-preview p{margin:8px 0 14px;font-size:.95rem;line-height:1.5}
+  .message-preview .btn{width:100%;min-height:50px}
+}
+@media(max-width:380px){
+  .day-btn{font-size:.78rem}
+  .day-btn small{font-size:.64rem}
+  .highlight-item{flex-wrap:wrap}
+  .highlight-item .chip,.highlight-item [data-cart-control]{margin-left:60px}
+  #serviceChips{grid-template-columns:1fr}
 }

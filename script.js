@@ -13,15 +13,15 @@ const WEEKDAYS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const PROFESSIONAL_HOURS = { 0:null, 1:H(8,18), 2:H(8,18), 3:H(8,18), 4:H(8,18), 5:H(8,18), 6:H(8,12) };
 
-// Paletas do painel Personalizar a demo: [cor principal, cor escura, cor suave, nome]
+// Paletas: [principal, escura, suave clara, nome, texto no tema escuro, fundo suave escuro]
 const PALETTES = {
-  teal:["#0f766e","#115e59","#ccfbf1","Verde-azulado"],
-  ouro:["#9a7b2d","#6d5518","#f1e5c3","Ouro"],
-  azul:["#0284c7","#075985","#e0f2fe","Azul"],
-  violeta:["#7c3aed","#5b21b6","#ede9fe","Violeta"],
-  rosa:["#db2777","#9d174d","#fce7f3","Rosa"],
-  coral:["#e4572e","#b23a1d","#ffe3d9","Coral"],
-  esmeralda:["#059669","#065f46","#d1fae5","Esmeralda"]
+  teal:["#0f766e","#115e59","#ccfbf1","Verde-azulado","#5eead4","#123f3a"],
+  ouro:["#9a7b2d","#6d5518","#f1e5c3","Ouro","#fde68a","#453711"],
+  azul:["#0284c7","#075985","#e0f2fe","Azul","#7dd3fc","#123a52"],
+  violeta:["#7c3aed","#5b21b6","#ede9fe","Violeta","#c4b5fd","#35205f"],
+  rosa:["#db2777","#9d174d","#fce7f3","Rosa","#f9a8d4","#4a1630"],
+  coral:["#e4572e","#b23a1d","#ffe3d9","Coral","#fdba74","#4c2417"],
+  esmeralda:["#059669","#065f46","#d1fae5","Esmeralda","#6ee7b7","#123f31"]
 };
 
 // Item unificado: serviço profissional ou item de catálogo.
@@ -406,11 +406,13 @@ function isOpenNow(date = new Date()){
 // ============================================================
 function applyPalette(key){
   currentPalette = key;
-  const [accent, accent2, soft] = PALETTES[key];
+  const [accent, accent2, soft, , accentTextDark, softDark] = PALETTES[key];
   const root = document.documentElement.style;
   root.setProperty("--accent", accent);
   root.setProperty("--accent-2", accent2);
   root.setProperty("--accent-soft", soft);
+  root.setProperty("--accent-text-dark", accentTextDark);
+  root.setProperty("--accent-soft-dark", softDark);
   $$("#studioPalette button").forEach(b => { const on = b.dataset.palette === key; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); });
 }
 function renderStudio(){
@@ -477,11 +479,6 @@ function applyTypeVisibility(){
   $("#bookingEyebrow").textContent = store ? "Reserva / encomenda" : "Agendamento";
   $("#bookingTitle").textContent = store ? "Reserve ou faça sua encomenda" : "Prefere deixar seus dados?";
   $("#formServiceLabel").textContent = store ? "Item ou reserva" : "Serviço";
-  const mobilePrimary = $("#mobilePrimaryAction");
-  if(mobilePrimary){
-    mobilePrimary.textContent = store ? "Pedir agora" : "Agendar";
-    mobilePrimary.setAttribute("href", store ? "#catalogo" : "#agendamento");
-  }
 }
 
 // ============================================================
