@@ -40,7 +40,7 @@ const NICHES = {
   medicina: {
     type:"profissional", label:"Medicina", palette:"teal",
     brand:"Dra. Exemplo", subtitle:"Medicina estética", icon:"✦",
-    badge:"Agenda aberta · Resposta rápida no WhatsApp",
+    place:"Clínica", placeGender:"a", badgeSuffix:"Resposta rápida no WhatsApp",
     title:"Cuidado especializado para você se sentir bem, com confiança.",
     text:"Atendimento humanizado, avaliação individual e um plano claro desde o primeiro contato. Clique, escolha o melhor horário e fale direto com a equipe.",
     heroImage:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
@@ -71,7 +71,7 @@ const NICHES = {
   advocacia: {
     type:"profissional", label:"Advocacia", palette:"ouro",
     brand:"Exemplo Advocacia", subtitle:"Advocacia especializada", icon:"⚖",
-    badge:"Primeira conversa sem compromisso · Sigilo absoluto",
+    place:"Escritório", placeGender:"o", badgeSuffix:"Primeira conversa sem compromisso",
     title:"Seus direitos defendidos com estratégia, clareza e proximidade.",
     text:"Você explica seu caso, entende os caminhos possíveis e recebe uma orientação honesta antes de qualquer decisão. Sem juridiquês.",
     heroImage:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
@@ -102,7 +102,7 @@ const NICHES = {
   odontologia: {
     type:"profissional", label:"Odontologia", palette:"azul",
     brand:"Dr. Exemplo", subtitle:"Odontologia estética", icon:"◍",
-    badge:"Avaliação com planejamento digital do sorriso",
+    place:"Clínica", placeGender:"a", badgeSuffix:"Planejamento digital do sorriso",
     title:"Um sorriso bonito, saudável e do seu jeito.",
     text:"Tecnologia, conforto e planejamento visual para você enxergar o resultado antes de começar o tratamento.",
     heroImage:"https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80",
@@ -133,7 +133,7 @@ const NICHES = {
   clinica: {
     type:"profissional", label:"Clínica", palette:"violeta",
     brand:"Clínica Exemplo", subtitle:"Saúde integrada", icon:"+",
-    badge:"Várias especialidades em um só lugar",
+    place:"Clínica", placeGender:"a", badgeSuffix:"Atendimento integrado",
     title:"Sua saúde cuidada por uma equipe completa, perto de você.",
     text:"Consultas, exames e acompanhamento com agendamento simples pelo WhatsApp e horários que cabem na sua rotina.",
     heroImage:"https://images.unsplash.com/photo-1666886573230-2b730505f3c3?auto=format&fit=crop&w=1200&q=80",
@@ -164,7 +164,7 @@ const NICHES = {
   studio: {
     type:"profissional", label:"Studio", palette:"rosa",
     brand:"Studio Exemplo", subtitle:"Arquitetura e interiores", icon:"⌂",
-    badge:"Projetos residenciais e comerciais · Todo o Brasil",
+    place:"Studio", placeGender:"o", badgeSuffix:"Projetos em todo o Brasil",
     title:"Espaços que contam a sua história, do conceito à entrega.",
     text:"Projeto autoral, orçamento transparente e acompanhamento de obra para você tirar a ideia do papel sem dor de cabeça.",
     heroImage:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
@@ -197,7 +197,7 @@ const NICHES = {
   restaurante: {
     type:"loja", label:"Restaurante", palette:"coral",
     brand:"Sabor & Arte", subtitle:"Restaurante · Delivery", icon:"🍽️",
-    badge:"Delivery e retirada · Peça pelo WhatsApp",
+    place:"Restaurante", placeGender:"o", badgeSuffix:"Delivery e retirada",
     title:"Comida de verdade, pedida em segundos.",
     text:"Cardápio digital, pedido no WhatsApp e reserva de mesa em uma página rápida, bonita e pensada para o celular.",
     heroImage:"https://images.pexels.com/photos/299348/pexels-photo-299348.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -231,7 +231,7 @@ const NICHES = {
   loja: {
     type:"loja", label:"Loja", palette:"esmeralda",
     brand:"Aroma & Alma", subtitle:"Loja · Produtos artesanais", icon:"🕯️",
-    badge:"Produtos artesanais · Envio para todo o Brasil",
+    place:"Loja", placeGender:"a", badgeSuffix:"Envio para todo o Brasil",
     title:"Produtos que encantam e chegam na sua porta.",
     text:"Vitrine online com carrinho, kits para presente e atendimento direto no WhatsApp, sem complicação.",
     heroImage:"https://images.unsplash.com/photo-1602607203588-d6d0eda790e3?auto=format&fit=crop&w=1200&q=80",
@@ -502,7 +502,6 @@ function renderNiche(key){
   $("#brandName").textContent = n.brand;
   $("#brandSubtitle").textContent = n.subtitle;
   $("#footerBrand").textContent = n.brand;
-  $("#heroBadge").textContent = n.badge;
   $("#heroTitle").textContent = n.title;
   $("#heroText").textContent = n.text;
   $("#heroImage").style.visibility = "";
@@ -1069,7 +1068,7 @@ function renderDayPanel(){
   $("#dayDetail").innerHTML = `
     <h3>${selectedDay === today ? "Hoje" : WEEKDAYS[selectedDay]} <small>· ${WEEKDAYS[selectedDay]}</small></h3>
     <p class="day-hours">${range ? `Atendimento: ${formatRange(range)}` : "Sem atendimento neste dia"}
-      ${selectedDay === today ? ` · <span class="${open ? "open" : "closed"}">${open ? "aberto agora" : "fechado agora"}</span>` : ""}</p>
+      ${selectedDay === today ? ` · <span class="${open ? "open" : "closed"}">${open ? "Aberto agora" : "Fechado agora"}</span>` : ""}</p>
     <div class="highlight-list">
       ${dayHighlights(selectedDay).map(i => `<div class="highlight-item">
         ${i.img ? `<img src="${i.img}" alt="" loading="lazy" />` : `<span class="highlight-icon" aria-hidden="true">${i.icon}</span>`}
@@ -1088,11 +1087,36 @@ function renderDayPanel(){
     list.scrollTo({ left: selected.offsetLeft - (list.clientWidth - selected.offsetWidth) / 2, behavior: reducedMotion() ? "auto" : "smooth" });
   }
 }
+function nextOpeningText(date = new Date()){
+  const now = date.getHours() + date.getMinutes() / 60;
+  for(let offset = 0; offset <= 7; offset++){
+    const day = (date.getDay() + offset) % 7;
+    const range = niche().hours[day];
+    if(!range) continue;
+    if(offset === 0 && now >= range[0]) continue;
+    const when = offset === 0 ? "hoje" : offset === 1 ? "amanhã" : WEEKDAYS[day].toLowerCase();
+    return `Abre ${when} às ${formatHour(range[0])}`;
+  }
+  return "Veja os horários da semana";
+}
 function updateStatus(){
-  const open = isOpenNow();
+  const now = new Date();
+  const open = isOpenNow(now);
+  const n = niche();
+  const placeStatus = `${n.place} ${open ? `abert${n.placeGender}` : `fechad${n.placeGender}`} agora`;
   $("#statusPill").classList.toggle("off", !open);
   $("#statusText").textContent = open ? "Aberto agora" : "Fechado agora";
-  const range = niche().hours[new Date().getDay()];
+  const heroBadge = $("#heroBadge");
+  heroBadge.classList.toggle("is-open", open);
+  heroBadge.classList.toggle("is-closed", !open);
+  $("#heroBadgeText").textContent = open
+    ? `${placeStatus} · ${n.badgeSuffix}`
+    : `${placeStatus} · ${nextOpeningText(now)}`;
+  const mockBadge = $("#mockBadge");
+  mockBadge.classList.toggle("is-open", open);
+  mockBadge.classList.toggle("is-closed", !open);
+  $("#mockBadgeText").textContent = placeStatus;
+  const range = n.hours[now.getDay()];
   $("#hoursText").textContent = range ? `Hoje: ${formatRange(range)}` : "Hoje: fechado";
 }
 function updateNextSlot(){
@@ -1307,8 +1331,7 @@ document.addEventListener("keydown", (e) => {
     setDrawer(false);
     toggleStudio(false);
     closeExplore(true);
-    $("#nav").classList.remove("open");
-    $("#menuBtn").setAttribute("aria-expanded", "false");
+    if($("#nav").classList.contains("open")) setMenu(false, true);
   }
   if(e.key === "Tab"){
     const trap = !$("#lightbox").hidden ? $("#lightbox")
@@ -1551,16 +1574,53 @@ $("#copySummaryBtn").addEventListener("click", () => {
 // ============================================================
 // INTERAÇÕES GERAIS, PROGRESSO E EFEITOS DESKTOP
 // ============================================================
-$("#menuBtn").addEventListener("click", () => {
-  const open = $("#nav").classList.toggle("open");
+// Menu mobile/tablet: painel agrupado em grade, com fundo
+// escurecido, fechamento por X, ESC, clique fora e ao escolher
+// um item. No desktop o menu continua sempre visível.
+const menuMq = window.matchMedia("(max-width: 1040px)");
+function setMenu(open, returnFocus = false){
+  const nav = $("#nav");
+  const wasOpen = nav.classList.contains("open");
+  nav.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open && menuMq.matches);
   $("#menuBtn").setAttribute("aria-expanded", String(open));
-  if(!open) closeExplore(false);
+  $("#menuBtn").setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  const scrim = $("#navScrim");
+  if(open && menuMq.matches){
+    scrim.hidden = false;
+    requestAnimationFrame(() => scrim.classList.add("show"));
+  } else {
+    scrim.classList.remove("show");
+    setTimeout(() => { if(!nav.classList.contains("open")) scrim.hidden = true; }, 260);
+  }
+  if(!open){
+    closeExplore(false);
+    if(returnFocus && wasOpen) $("#menuBtn").focus({ preventScroll:true });
+  }
+}
+$("#menuBtn").addEventListener("click", (e) => {
+  const open = !$("#nav").classList.contains("open");
+  setMenu(open);
+  // Abertura por teclado: foco vai para o primeiro item visível.
+  if(open && e.detail === 0){
+    const first = $$("#nav a").find(a => !a.hidden);
+    first?.focus({ preventScroll:true });
+  }
 });
-$$("#nav a").forEach(a => a.addEventListener("click", () => {
-  closeExplore(false);
-  $("#nav").classList.remove("open");
-  $("#menuBtn").setAttribute("aria-expanded", "false");
-}));
+$("#navClose").addEventListener("click", () => setMenu(false, true));
+$("#navScrim").addEventListener("click", () => setMenu(false, true));
+$("#openCart").addEventListener("click", () => setMenu(false));
+document.addEventListener("click", (e) => {
+  if($("#nav").classList.contains("open") && menuMq.matches && !e.target.closest(".header")){
+    setMenu(false);
+  }
+});
+$$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+function syncMenuMode(){
+  if(!menuMq.matches) setMenu(false);
+}
+if(menuMq.addEventListener) menuMq.addEventListener("change", syncMenuMode);
+else if(menuMq.addListener) menuMq.addListener(syncMenuMode);
 
 // Dropdown "Explorar" (Hoje, Quiz, Orçamento, Pagamento).
 // Desktop: abre/fecha por clique e teclado, ESC e clique fora fecham.

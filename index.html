@@ -37,29 +37,33 @@
       <span class="logo-mark" id="logoMark" aria-hidden="true">✦</span>
       <span class="logo-text"><strong id="brandName">Dra. Exemplo</strong><small id="brandSubtitle">Medicina estética</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
-    <nav class="nav" id="nav" aria-label="Principal">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" aria-haspopup="true"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <nav class="nav" id="nav" aria-label="Menu principal">
       <!-- Menu reduzido: só seções principais visíveis no desktop.
            Hoje, Quiz, Orçamento e Pagamento ficam no dropdown "Explorar"
            (funções da demo continuam a 1 clique, sem esconder em hambúrguer).
            No modo loja/restaurante, "Catálogo" substitui "Serviços"
            (professional-ui/cart-ui alternam via script.js), então o
-           header não superlota. No mobile, tudo lista agrupado. -->
+           header não superlota. No mobile, painel agrupado em grade. -->
+      <div class="nav-head">
+        <span><strong>Menu</strong><small>Escolha uma seção</small></span>
+        <button class="nav-close" id="navClose" type="button" aria-label="Fechar menu">✕</button>
+      </div>
       <span class="nav-group-label" aria-hidden="true">Principal</span>
-      <a href="#catalogo" class="cart-ui" hidden>Catálogo</a>
-      <a href="#servicos" class="professional-ui">Serviços</a>
-      <a href="#equipe">Equipe</a>
-      <a href="#casos">Cases</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#faq">Dúvidas</a>
+      <a href="#catalogo" class="cart-ui" hidden><span class="nav-icon" aria-hidden="true">🛒</span><span>Catálogo</span></a>
+      <a href="#servicos" class="professional-ui"><span class="nav-icon" aria-hidden="true">✦</span><span>Serviços</span></a>
+      <a href="#equipe"><span class="nav-icon" aria-hidden="true">👥</span><span>Equipe</span></a>
+      <a href="#casos"><span class="nav-icon" aria-hidden="true">▣</span><span>Cases</span></a>
+      <a href="#galeria"><span class="nav-icon" aria-hidden="true">🖼️</span><span>Galeria</span></a>
+      <a href="#faq"><span class="nav-icon" aria-hidden="true">?</span><span>Dúvidas</span></a>
       <div class="nav-dropdown" id="exploreDropdown">
         <button class="nav-dropdown-btn" id="exploreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="exploreMenu">Explorar <span class="nav-dropdown-chevron" aria-hidden="true"></span></button>
         <div class="nav-dropdown-menu" id="exploreMenu" role="menu" aria-label="Mais funções da página">
           <span class="nav-group-label" aria-hidden="true">Explorar funções</span>
-          <a href="#semana" role="menuitem">Hoje</a>
-          <a href="#quiz" role="menuitem">Quiz</a>
-          <a href="#orcamento" role="menuitem">Orçamento</a>
-          <a href="#pagamento" role="menuitem">Pagamento</a>
+          <a href="#semana" role="menuitem"><span class="nav-icon" aria-hidden="true">◷</span><span>Hoje</span></a>
+          <a href="#quiz" role="menuitem"><span class="nav-icon" aria-hidden="true">◎</span><span>Quiz</span></a>
+          <a href="#orcamento" role="menuitem"><span class="nav-icon" aria-hidden="true">🧮</span><span>Orçamento</span></a>
+          <a href="#pagamento" role="menuitem"><span class="nav-icon" aria-hidden="true">💳</span><span>Pagamento</span></a>
         </div>
       </div>
     </nav>
@@ -73,11 +77,12 @@
       <a class="btn btn-primary btn-small whatsapp-link" href="#" target="_blank" rel="noopener">Agendar agora</a>
     </div>
   </header>
+  <div class="nav-scrim" id="navScrim" hidden></div>
 
   <main>
     <section class="hero section">
       <div class="hero-copy reveal">
-        <span class="badge" id="heroBadge">Agenda aberta · Resposta rápida no WhatsApp</span>
+        <span class="badge" id="heroBadge" role="status"><span class="status-dot" aria-hidden="true"></span><span id="heroBadgeText">Verificando horário…</span></span>
         <h1 id="heroTitle">Cuidado especializado para você se sentir bem, com confiança.</h1>
         <p id="heroText">Atendimento humanizado, avaliação individual e um plano claro desde o primeiro contato.</p>
         <div class="hero-actions">
@@ -105,7 +110,7 @@
       <div class="demo-intro-card reveal">
         <span class="eyebrow">Demonstração interativa</span>
         <h2 id="demoIntroTitle">Isto é uma demo. O seu site será único.</h2>
-        <p>Use o botão <strong>Personalizar a demo</strong> para trocar nicho, cores e tema e ver o que conseguimos fazer. No site real, quem decide é você: cores, identidade, ordem de exibição, ordem dos conteúdos, seções e funções ficam exatamente a seu critério. Nada aqui é modelo fechado: esta página serve só para mostrar as possibilidades. O botão de personalizar é ferramenta desta demonstração e <strong>não aparece no site final do cliente</strong>.</p>
+        <p>Use o botão <strong>Personalizar o site</strong> para trocar nicho, cores e tema e ver o que conseguimos fazer. No site real, quem decide é você: cores, identidade, ordem de exibição, ordem dos conteúdos, seções e funções ficam exatamente a seu critério. Nada aqui é modelo fechado: esta página serve só para mostrar as possibilidades. O botão de personalizar é ferramenta desta demonstração e <strong>não aparece no site final do cliente</strong>.</p>
         <ul class="demo-intro-list">
           <li>Cores e identidade da sua marca</li>
           <li>Ordem das seções e dos conteúdos</li>
@@ -268,7 +273,7 @@
             </div>
             <div class="mock-hero-grid">
               <div class="mock-hero-copy">
-                <span class="mock-badge">● Agenda aberta</span>
+                <span class="mock-badge" id="mockBadge"><i class="status-dot" aria-hidden="true"></i><span id="mockBadgeText">Aberto agora</span></span>
                 <strong class="mock-title" id="mockTitle">Cuidado especializado, com confiança.</strong>
                 <span class="mock-line w80"></span><span class="mock-line w60"></span>
                 <span class="mock-ctas"><i class="mock-wa">Chamar no WhatsApp</i><i class="mock-ghost">Ver serviços</i></span>
@@ -499,10 +504,10 @@
     <span>© <span id="year"></span> · Página demonstrativa · Números e depoimentos ilustrativos</span>
   </footer>
 
-  <!-- Personalizar a demo: ferramenta de demonstração, some no site final -->
-  <button class="studio-btn" id="studioBtn" aria-expanded="false" aria-controls="studioPanel" aria-label="Personalizar a demonstração">🎨 Personalizar a demo</button>
+  <!-- Personalizar o site: ferramenta de demonstração, some no site final -->
+  <button class="studio-btn" id="studioBtn" aria-expanded="false" aria-controls="studioPanel" aria-label="Personalizar o site">🎨 Personalizar o site</button>
   <div class="studio-panel" id="studioPanel" hidden>
-    <div class="studio-head"><strong>Personalizar a demo</strong><button id="studioClose" aria-label="Fechar painel">✕</button></div>
+    <div class="studio-head"><strong>Personalizar o site</strong><button id="studioClose" aria-label="Fechar painel">✕</button></div>
     <span class="studio-label">Tipo de site</span>
     <div class="chip-group" id="studioType">
       <button class="chip active" data-type="profissional" aria-pressed="true">Apresentação profissional</button>
